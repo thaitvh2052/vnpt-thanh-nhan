@@ -4017,7 +4017,7 @@ footer.foot-simple .foot-links{margin-left:auto;margin-right:auto}
   <div class="sheet-f">
    <div class="total"><span>Tổng tạm tính</span><b id="cartTotal">0₫</b></div>
    <div class="small-note cart-vat-note"><span>Giá đã gồm VAT.</span><span>Kỹ thuật khảo sát hạ tầng tại địa chỉ,</span><span>xác nhận giá trước khi lắp đặt.</span></div>
-   <button class="btn solid" id="cartSend"><svg class="nh-ico btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4Z"/></svg><span>Gửi đơn cho kỹ thuật qua Zalo</span></button>
+   <button class="btn solid" id="cartSend"><svg class="nh-ico btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4Z"/></svg><span>Gửi đơn cho kỹ thuật</span></button>
    <button class="btn" id="cartCopy"><svg class="nh-ico btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Sao chép đơn</span></button>
   </div>
  </div>
@@ -4120,7 +4120,7 @@ footer.foot-simple .foot-links{margin-left:auto;margin-right:auto}
     <ol><li>Trả lời vài câu ngắn.</li><li>Trang gợi ý gói hợp nhu cầu.</li></ol>
     <button class="guide-go" type="button" data-guide-go="chon-sim" data-guide-view="shop">Mở mục này →</button></section>
    <section class="guide-sec" data-guide-scope="shop" id="guide-cart"><h4>🛒 Giỏ hàng</h4>
-    <ol><li>Bấm Giỏ hàng ở góc trên.</li><li>Kiểm tra gói đã chọn.</li><li>Bấm Gửi đơn qua Zalo.</li></ol>
+    <ol><li>Bấm Giỏ hàng ở góc trên.</li><li>Kiểm tra gói đã chọn.</li><li>Bấm Gửi đơn cho kỹ thuật.</li></ol>
     <button class="guide-go" type="button" data-guide-cart="1">Mở giỏ hàng →</button></section>
    <section class="guide-sec" data-guide-scope="shop" id="guide-hoidap"><h4>❓ Hỏi đáp</h4>
     <ol><li>Bấm mục để xem câu hỏi thường gặp.</li><li>Chưa rõ, nhắn Zalo kỹ thuật.</li></ol>
@@ -13982,5 +13982,127 @@ if(drawer){
 }
 })();
 </script>
+<style id="ra-soat-toan-trang-thanh-nhan-20261229">
+/* Rà soát toàn trang Thanh Nhàn theo checklist anh chốt, nhớ các lỗi
+   của mấy bạn trước (29/12/2026): logo thương hiệu trên dải xanh đầu
+   thẻ còn nhỏ thì phóng to rõ, không lặp chữ; lọc + sắp xếp cùng một
+   hàng, ô đều nhau; sổ xuống/menu một dòng, nền trong mờ, tự giãn
+   theo chữ dài nhất; nút đều không biến dạng; giỏ bung/kéo trong
+   khung, nút chân giỏ bằng nhau; chân trang dòng "Web demo giới
+   thiệu" nằm ngay dưới nút Nội bộ; web/app không dư khoảng trắng. */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.wrap,.panel,.acc,.nh-screen,.nh-app-slot{min-width:0;max-width:100%}
+img{max-width:100%}
+button,a,input,select,textarea{min-width:0}
+h1,h2,h3,h4,p,li,small,.lead,.meta,.desc{overflow-wrap:break-word}
+.btn,.detailbtn,.buy,.pick,.fchip,.tab,.cartbtn,.foot-login,
+.nh-app-nav button,.ph-bottomnav button,.internal-title a,.presets button{
+ white-space:nowrap!important;text-overflow:ellipsis;overflow:hidden;
+ line-height:1.25;flex-shrink:1}
+.btn svg,.detailbtn svg,.buy svg,.tab svg,.fic svg{flex:0 0 auto}
+/* Đầu trang: một hàng, nền trong mờ, logo không méo, giỏ cùng cỡ */
+header{background:rgba(255,255,255,.9)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.hbar{min-width:0}
+.brand{flex:0 1 auto;min-width:0}
+.brand img{flex:0 0 auto;object-fit:contain!important}
+.brand b,.brand small{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+header nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap!important;justify-content:flex-end}
+header nav a{white-space:nowrap!important}
+.cartbtn i{right:2px!important;top:-7px!important}
+.cartbtn{flex:0 0 auto;height:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;overflow:visible!important;padding:0 16px!important}
+/* Lọc gói + sắp xếp: cùng một hàng, ô lọc đều nhau, một dòng */
+.filter-panel{display:flex!important;flex-direction:row!important;align-items:center!important;
+ padding:10px!important;gap:8px!important;overflow:hidden}
+.filter-panel>.filters:first-child{order:2;flex:0 0 auto;display:flex!important;
+ flex-wrap:nowrap!important;align-items:center;gap:7px;margin:0!important;min-width:0}
+.filter-panel>#simFilters{order:1;flex:1 1 auto;min-width:0;width:auto!important;
+ display:flex!important;flex-wrap:nowrap!important;gap:6px;margin:0!important;overflow:visible!important}
+.filter-panel .lab{white-space:nowrap!important;flex:0 0 auto}
+.filter-panel select,.filters select,select{
+ height:38px!important;min-height:38px!important;max-width:100%;
+ white-space:nowrap!important;text-overflow:ellipsis;line-height:1.2}
+#simFilters>.fchip{flex:1 1 0;min-width:0;width:auto;height:38px!important;min-height:38px!important;
+ padding:0 4px!important;font-size:clamp(11px,1vw,12px)!important;
+ display:inline-flex;align-items:center;justify-content:center;gap:5px}
+/* Thẻ gói: logo VNPT trắng to rõ trên dải xanh, tên gói một dòng dưới;
+   đầu thẻ Internet & camera / combo cao bằng nhau, nhãn to rõ */
+.sim,.wifi,.citem{min-width:0;overflow:hidden}
+.sim .top{height:82px!important;padding:7px 10px 27px!important;
+ background:linear-gradient(90deg,var(--navy),var(--blue) 55%,var(--sky))!important;
+ display:grid;place-items:center}
+.sim .top img{height:46px!important;max-height:46px!important;width:auto!important;max-width:80%!important;
+ object-fit:contain!important;filter:brightness(0) invert(1)
+ drop-shadow(0 1px 1px rgba(0,40,80,.28))}
+.sim .packband{top:55px!important;left:0;right:0;padding:0!important;
+ background:transparent!important;text-align:center}
+.sim .packband::after{display:none!important}
+.sim .packband b{font-size:15px!important;font-weight:800;letter-spacing:.02em;
+ line-height:1.25;white-space:nowrap!important;color:#fff}
+.sim .body{padding:14px 10px 14px!important;text-align:center}
+.sim .num{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.sim .meta{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.sim .detailbtn{width:min(100%,190px);height:40px;min-height:40px;margin:10px auto 0;
+ display:flex;align-items:center;justify-content:center}
+#wifiGrid .wifi .art.photo.modem,#comboGroups .citem .art{height:82px!important}
+#wifiGrid .wifi .art .cat.artcat{font-size:14px!important;font-weight:800;
+ white-space:nowrap!important;max-width:calc(100% - 14px);
+ overflow:hidden;text-overflow:ellipsis}
+.wifi h3,.citem h4,.wifi .p,.citem .p{min-width:0;overflow:hidden}
+/* Menu App + sổ xuống: một dòng, tự giãn theo chữ, nền trong mờ */
+.nh-app-menu{width:max-content!important;max-width:calc(100% - 16px)!important;
+ background:linear-gradient(165deg,rgba(0,58,112,.82),rgba(0,104,181,.74))!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.nh-app-menu button,.nh-app-menu a{white-space:nowrap!important;min-height:44px}
+.sel1-menu{width:max-content!important;max-width:min(340px,calc(100vw - 32px))!important;
+ background:rgba(255,255,255,.92)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.sel1-opt,.sel1-btn{white-space:nowrap!important}
+.sel1-opt .sel1-tx{overflow:hidden;text-overflow:ellipsis}
+/* Giỏ: bung/kéo trong khung, nút chân giỏ đều nhau một dòng */
+#cartDrawer .sheet{max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px);overflow:hidden}
+#cartDrawer .sheet-b{overflow-y:auto;min-height:0}
+#cartDrawer .sheet-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+#cartDrawer .sheet-f .total,#cartDrawer .sheet-f .small-note{grid-column:1/-1}
+#cartDrawer .sheet-f .btn{width:100%;height:44px;min-height:44px;margin:0!important;padding:0 10px!important}
+/* Chân trang: thứ tự đúng chuẩn, nút đều không méo */
+footer.foot-simple .foot-row{align-items:center;text-align:center;gap:8px!important}
+footer.foot-simple .foot-copy{order:1;max-width:100%;text-wrap:balance}
+footer.foot-simple .foot-links{order:2;display:flex;flex-wrap:wrap;justify-content:center;
+ align-items:center;gap:6px 10px;max-width:100%}
+footer.foot-simple .foot-links a,footer.foot-simple .foot-links button{
+ min-height:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ padding:0 12px!important;border-radius:11px;white-space:nowrap!important;flex:0 0 auto}
+footer.foot-simple .fic{flex:0 0 auto;display:inline-flex}
+footer.foot-simple .foot-login{order:3;height:44px;min-height:44px;padding:0 22px!important;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+footer.foot-simple .foot-demo{order:4;white-space:nowrap!important}
+/* Thanh dưới app/web: ô bằng nhau, nhãn một dòng */
+.nh-app-nav button,.ph-bottomnav button{min-width:0;height:100%}
+.tabs .tab{min-width:0}
+@media(max-width:760px){
+ section{padding-top:22px!important;padding-bottom:22px!important}
+ .filter-panel{flex-direction:column!important;align-items:stretch!important}
+ .filter-panel>.filters:first-child{order:1;align-self:stretch;width:100%}
+ .filter-panel>.filters:first-child .sel1-wrap{flex:1 1 auto}
+ .filter-panel>#simFilters{order:2;width:100%!important;flex-wrap:wrap!important}
+ #simFilters>.fchip{flex:1 1 30%;font-size:11.5px!important;padding:0 4px!important}
+ .sim .top{height:76px!important;padding:6px 8px 25px!important}
+ .sim .top img{height:40px!important;max-height:40px!important;max-width:84%!important}
+ .sim .packband{top:49px!important}
+ .sim .packband b{font-size:13px!important}
+ #wifiGrid .wifi .art.photo.modem,#comboGroups .citem .art{height:76px!important}
+ #wifiGrid .wifi .art .cat.artcat{font-size:11.5px!important;letter-spacing:0!important}
+ header nav{display:none!important}
+ .brand small{display:none!important}
+ footer.foot-simple{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+ footer.foot-simple .foot-links a,footer.foot-simple .foot-links button{
+  padding:0 9px!important;font-size:12.5px}
+}
+@media(max-width:380px){
+ #simFilters>.fchip{font-size:11px!important}
+ .filter-panel{padding:8px!important}
+}
+</style>
 </body>
 </html>
