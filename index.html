@@ -12238,8 +12238,10 @@ document.getElementById('clearDone').addEventListener('click', function(){
   }
   dayBtns.forEach(function(b){
     b.addEventListener('click', function(){
-      dateEl.value = isoOf(datePlus(+b.getAttribute('data-book-day')));
+      var off = +b.getAttribute('data-book-day');
+      dateEl.value = isoOf(datePlus(off));
       clearCustom(); errEl.hidden = true; window.bookSummary();
+      if (off === 0) notifyTodayPastFrame();
     });
   });
   /* lịch tháng sổ xuống riêng của app (không dùng lịch mặc định của
@@ -12320,6 +12322,7 @@ document.getElementById('clearDone').addEventListener('click', function(){
     clearCustom(); errEl.hidden = true;
     setCalOpen(false);
     window.bookSummary();
+    if (dateEl.value === isoOf(new Date())) notifyTodayPastFrame();
   });
   /* chạm ra ngoài bảng lịch thì thu lại như mọi sổ xuống trong app */
   document.addEventListener('click', function(e){
@@ -12356,6 +12359,16 @@ document.getElementById('clearDone').addEventListener('click', function(){
      từng nấc. Bấm Ngày mai / Ngày kia / ngày sau: mở khóa, cả hai đầu
      kéo điều chỉnh được, đầu bắt đầu khựng lại về nấc 30 phút gần nhất. */
   var startLocked = false;
+  /* Bấm Hôm nay (hoặc chọn đúng hôm nay trong lịch tháng) mà giờ máy
+     đã vượt khung giờ hẹn (qua 19h) thì báo gọn một câu trong khung
+     thông báo nổi của app: hiện lên rồi tự biến, không chặn thao tác,
+     vẫn để anh/chị tự chuyển sang Ngày mai / Ngày kia. */
+  function notifyTodayPastFrame(){
+    var now = new Date();
+    if (now.getHours() * 60 + now.getMinutes() >= TMAX) {
+      toast('Đã quá giờ hôm nay');
+    }
+  }
   function minTo(){ /* giờ kết thúc sớm nhất, vẫn rơi đúng nấc 30 phút */
     return Math.min(TMAX, Math.ceil((tFrom + TGAP) / TSTEP) * TSTEP);
   }
