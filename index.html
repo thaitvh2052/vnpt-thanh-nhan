@@ -3380,7 +3380,7 @@ document.addEventListener('error',function(e){
    <p class="sec-noresult" id="comboNoResult" hidden>Chưa thấy hạng mục khớp. Nhắn Zalo 0916 376 737, kỹ thuật tư vấn combo phù hợp nhà anh chị.</p>
    <div id="comboGroups"></div>
   </div>
-  <aside class="sum">
+  <aside class="sum" hidden>
    <div class="sbox">
     <h3>🧩 Combo bạn đã chọn</h3>
     <div class="rows" id="comboRows"><div class="none">Chưa chọn gói combo nào.</div></div>
@@ -4809,8 +4809,8 @@ function renderCombo(){
         +(q>0?'<span class="selbadge">Đã chọn ✓</span>':"")
         +'<button type="button" class="detailbtn" aria-expanded="'+cOpen+'" aria-label="Chi tiết '+esc(i.name)+'">Chi tiết ▾</button>'
         +'<div class="more"><p>– '+esc(i.desc)+'</p>'
-        +'<p style="font-weight:800;color:var(--green)">Nhận đăng ký lắp đặt</p>'
-        +'<div class="p">Chỉ từ <b>'+(i.contact?"Giá liên hệ":fmt(i.price))+'</b> '+esc(i.unit)+'</div>'
+        +'<p class="stockline">Nhận đăng ký lắp đặt</p>'
+        +'<div class="p"><span class="p-from">Chỉ từ</span><span class="p-main'+(i.contact?" contact":"")+'"><b>'+(i.contact?"Giá liên hệ":fmt(i.price))+'</b><span class="p-unit">'+esc(i.unit)+'</span></span></div>'
         +qtyHTML(i.id)
         +'<button class="pick'+(q>0?" on":"")+'" data-pick="'+i.id+'">'+(q>0?"Đã chọn ✓":"Chọn gói")+'</button>'
         +'</div></div></div>';
@@ -16337,7 +16337,7 @@ router:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M
   'Câu hỏi thường gặp':'help'});
  /* Thẻ danh mục Web */
  byText('#catGrid .cat',{
-  'Internet cáp quang':'router','Internet + Mesh':'combo',
+  'Internet cáp quang':'router','Internet + Mesh':'router',
   'Truyền hình MyTV':'internet','Camera VNPT':'camera',
   'Di động VinaPhone':'sim','Combo trọn gói':'combo',
   'Camera & combo':'camera'});
@@ -16348,6 +16348,7 @@ router:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M
    if(!ic||ic.classList.contains('iconset'))return;
    var name=h.textContent;
    setIcon(ic,name.indexOf('Mesh')>=0?'router':
+    name.indexOf('cáp quang')>=0?'router':
     name.indexOf('MyTV')>=0?'internet':
     name.indexOf('Camera')>=0?'camera':
     name.indexOf('Phí')>=0?'package':'router');
@@ -19002,6 +19003,243 @@ footer.foot-simple{margin-bottom:var(--frame-pad)}
   rgba(244,249,255,.45))}
 #nhAppRoot .witem{color:#6d8cae}
 #nhAppRoot .witem small{color:#6d8cae}
+</style>
+<style id="combo-chi-tiet-ben-phai-20261230">
+/* Khối bên phải Tự chọn gói combo (ý anh 30/12/2026 tối):
+   bình thường nguyên khối "Combo bạn đã chọn" + "Chi phí
+   phát sinh thêm" không hiện. Lướt/rê/chạm vô gói nào thì
+   chỗ đó hiện chi tiết của gói đó; chọn gói rồi khối combo
+   đã chọn + chi phí phát sinh nhảy vô đúng khung đó (không
+   bỏ), rời gói đang xem thì khung đã chọn hiện lại. Bỏ chọn
+   hết thì khối ẩn như bình thường. Cột phải vẫn giữ chỗ nên
+   cột trái không nhảy bề ngang. Điện thoại giữ nguyên máy
+   tính giá dưới danh sách (chỉ hiện khi đã chọn). */
+#combo .sum.is-preview>.sbox:not(.combo-preview),
+#combo .sum.is-preview>.btn{display:none}
+#combo .sum.is-selected>.combo-preview{display:none}
+#combo .sum .combo-preview{min-height:0}
+@media(min-width:1021px){
+ #combo .sum.is-selected .sbox:nth-child(2){min-height:129px}
+ #combo .sum.is-selected .sbox:nth-child(3){min-height:203px}
+}
+#combo .combo-preview .pv-grp{color:var(--sky);font-weight:900;
+ font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+#combo .combo-preview .pv-name{margin:4px 0 10px;color:var(--navy);
+ font-size:20px;line-height:1.3;font-weight:900;text-wrap:balance}
+#combo .combo-preview .pv-art{background:#fff;border:1px solid var(--line);
+ border-radius:12px;padding:10px;margin-bottom:12px;
+ display:grid;place-items:center;min-height:104px}
+#combo .combo-preview .pv-art img{height:104px;width:100%;
+ object-fit:contain}
+#combo .combo-preview .pv-ic{font-size:44px;line-height:1.2}
+#combo .combo-preview .pv-desc{margin:0;color:var(--mut);
+ font-size:14.5px;line-height:1.55}
+#combo .combo-preview .pv-stock{margin:10px 0 0;font-weight:800;
+ font-size:14px;color:var(--green)}
+#combo .combo-preview .pv-stock.out{color:#c0392b}
+#combo .combo-preview hr{margin:14px 0 10px}
+#combo .combo-preview .pv-price{display:flex;justify-content:space-between;
+ align-items:baseline;gap:10px;font-weight:700}
+#combo .combo-preview .pv-price span{white-space:nowrap;font-size:15px}
+#combo .combo-preview .pv-price b{white-space:nowrap;color:var(--blue);
+ font-size:24px;letter-spacing:-.02em}
+#combo .combo-preview .pv-price b small{font-size:13.5px;color:var(--mut);
+ font-weight:700}
+@keyframes comboSideIn{from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:none}}
+#combo .sum.is-preview .combo-preview,
+#combo .sum.is-selected>.sbox,
+#combo .sum.is-selected>.btn{animation:comboSideIn .22s ease-out}
+@media(prefers-reduced-motion:reduce){
+ #combo .sum.is-preview .combo-preview,
+ #combo .sum.is-selected>.sbox,
+ #combo .sum.is-selected>.btn{animation:none}}
+</style>
+<noscript><style>#combo .sum[hidden]{display:block!important}</style></noscript>
+<script id="combo-chi-tiet-ben-phai-20261230-js">
+/* Chi tiết gói bên phải / combo đã chọn nhảy vô khung
+   (ý anh 30/12/2026 tối): rê chuột, chạm hoặc tab vô gói
+   nào thì khung phải hiện chi tiết gói đó; chọn rồi khung
+   phải chuyển thành Combo bạn đã chọn + Chi phí phát sinh
+   thêm + tổng + nút gửi/sao chép như cũ. Đang có combo đã
+   chọn mà rê sang gói khác chưa chọn thì xem chi tiết gói
+   đó, rời ra khung đã chọn hiện lại. Chưa chọn gì và không
+   xem gói nào thì nguyên khối ẩn. */
+(function(){
+ var groupsEl=document.getElementById("comboGroups");
+ var sum=document.querySelector("#combo .sum");
+ if(!groupsEl||!sum)return;
+ var preview=document.createElement("div");
+ preview.className="sbox combo-preview";
+ preview.setAttribute("aria-live","polite");
+ sum.insertBefore(preview,sum.firstChild);
+ var activeId=null,shownId=null;
+ function cardOf(e){
+  return e.target&&e.target.closest
+   ?e.target.closest("#comboGroups .citem,#comboGroups .lineitem"):null;
+ }
+ function cardId(card){
+  if(!card)return null;
+  if(card.dataset&&card.dataset.card)return card.dataset.card;
+  var pick=card.querySelector("[data-pick]");
+  return pick?pick.dataset.pick:null;
+ }
+ /* Icon sóng phát (cột sóng) cho Internet cáp quang và Mesh,
+    giống icon đầu nhóm combo, thay hình cầu/biểu tượng cũ. */
+ var WAVE='<svg class="pv-wave" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.6 9.6a13 13 0 0 1 16.8 0M6.4 13a8.6 8.6 0 0 1 11.2 0M9.2 16.4a4.2 4.2 0 0 1 5.6 0" fill="none" stroke="#1d9bf0" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="19.8" r="2" fill="#f59e0b"/></svg>';
+ function isWaveGrp(grp){
+  return !!(grp&&(/cáp quang/i.test(grp.title)||/Mesh/i.test(grp.title)));
+ }
+ function renderPreview(item){
+  var grp=(typeof comboGroups!=="undefined"&&typeof comboGroupOf==="function")
+   ?comboGroups[comboGroupOf(item.id)]:null;
+  var art=item.img
+   ?'<div class="pv-art"><img src="'+safeImg(item.img)+'" alt="'
+     +esc(item.alt||item.name)+'"></div>'
+   :'<div class="pv-art">'
+     +(isWaveGrp(grp)?WAVE
+       :'<span class="pv-ic" aria-hidden="true">'
+        +esc(item.icon||(grp?grp.icon:"")||"📦")+"</span>")
+     +"</div>";
+  var stock=item.qty===0
+   ?'<p class="pv-stock out">Hết hàng</p>'
+   :(item.qty!=null?'<p class="pv-stock">Nhận đăng ký lắp đặt · Tồn kho: còn '
+     +item.qty+"</p>"
+     :'<p class="pv-stock">Nhận đăng ký lắp đặt</p>');
+  preview.innerHTML=(grp?'<div class="pv-grp">'
+    +(isWaveGrp(grp)?WAVE:"")+esc(grp.title)+"</div>":"")
+   +'<h3 class="pv-name">'+esc(item.name)+"</h3>"+art
+   +'<p class="pv-desc">'+esc(item.desc||"")+"</p>"+stock+"<hr>"
+   +'<div class="pv-price"><span>Chỉ từ</span><b>'
+   +(item.contact?"Giá liên hệ":fmt(item.price)
+     +" <small>"+esc(item.unit||"")+"</small>")
+   +"</b></div>";
+ }
+ function update(){
+  var lines=(typeof comboLines==="function")?comboLines():[];
+  var item=(activeId&&typeof comboItem==="function")
+   ?comboItem(activeId):null;
+  var qty=(typeof comboQty!=="undefined"&&activeId)
+   ?(comboQty[activeId]||0):0;
+  var showPreview=!!(item&&qty===0);
+  if(showPreview&&shownId!==activeId){
+   renderPreview(item);shownId=activeId;
+  }
+  if(!showPreview)shownId=null;
+  sum.classList.toggle("is-preview",showPreview);
+  sum.classList.toggle("is-selected",!showPreview&&lines.length>0);
+  sum.hidden=!(showPreview||lines.length>0);
+ }
+ groupsEl.addEventListener("mouseover",function(e){
+  var id=cardId(cardOf(e));
+  if(id&&id!==activeId){activeId=id;update()}
+ });
+ groupsEl.addEventListener("mouseout",function(e){
+  var card=cardOf(e);
+  if(!card)return;
+  if(e.relatedTarget&&card.contains(e.relatedTarget))return;
+  if(activeId===cardId(card)){activeId=null;update()}
+ });
+ groupsEl.addEventListener("focusin",function(e){
+  var id=cardId(cardOf(e));
+  if(id&&id!==activeId){activeId=id;update()}
+ });
+ groupsEl.addEventListener("focusout",function(e){
+  var card=cardOf(e);
+  if(!card)return;
+  if(e.relatedTarget&&card.contains(e.relatedTarget))return;
+  if(activeId===cardId(card)){activeId=null;update()}
+ });
+ document.addEventListener("click",function(e){
+  var card=cardOf(e);
+  if(card){
+   /* Chạm/bấm vô gói (kể cả nút Chọn gói, số lượng): ghi gói
+      đang xem rồi cập nhật sau khi danh sách vẽ lại, chọn
+      xong khung đã chọn hiện ngay chỗ chi tiết. */
+   activeId=cardId(card);
+   setTimeout(update,0);
+   return;
+  }
+  if(e.target.closest&&e.target.closest("#combo .sum"))return;
+  if(activeId){activeId=null;update()}
+ });
+ /* Chọn/bỏ chọn từ bất cứ đâu (nút chọn, số lượng, giỏ hàng,
+    gửi địa chỉ khảo sát, nạp dữ liệu nội bộ) đều vẽ lại hai
+    dòng tổng: theo dõi để khung phải nhảy đúng trạng thái. */
+ ["comboRows","extraRows"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)new MutationObserver(update)
+   .observe(el,{childList:true,characterData:true,subtree:true});
+ });
+ /* Danh sách gói vẽ lại (nạp dữ liệu mới) thì chi tiết đang
+    xem vẽ lại theo dữ liệu mới. */
+ new MutationObserver(function(){shownId=null;update()})
+  .observe(groupsEl,{childList:true});
+ update();
+})();
+</script>
+<style id="combo-tron-chu-canh-giua-20261230">
+/* Thẻ gói combo trọn chữ + cộng/trừ canh giữa (ý anh
+   30/12/2026 tối, canh cả điện thoại): thẻ hẹp (máy tính
+   4 thẻ một hàng, điện thoại 2 thẻ) làm "Nhận đăng ký lắp
+   đặt" rớt chữ "đặt" xuống dòng, "Chỉ từ 200.000₫" mất
+   dấu ₫, "Chỉ từ Giá liên hệ" mất chữ "hệ". Nay chữ tự
+   co theo bề ngang thẻ (cqw) và khóa một dòng: dòng xanh
+   một hàng trọn chữ; giá xếp "Chỉ từ" một hàng nhỏ trên,
+   số tiền + đơn vị một hàng dưới, không còn bị cắt mép.
+   Nút cộng/trừ canh giữa thẻ, nằm ngay trên nút Chọn gói
+   và rộng bằng nút đó nên hai khối thẳng tâm nhau. Khung
+   chi tiết bên phải cũng khóa một dòng, chừa đệm cho dấu
+   ₫/ệ khỏi bị cắt, icon sóng phát cho cáp quang/Mesh. */
+#comboGroups .citem{container-type:inline-size}
+#comboGroups .citem .stockline{
+ margin:0 0 4px;font-weight:800;color:var(--green);
+ text-align:center;white-space:nowrap;overflow:visible;
+ letter-spacing:-.02em;line-height:1.35;
+ font-size:11px;font-size:clamp(9px,7.6cqw,12.5px)}
+#comboGroups .citem .more .p{
+ display:flex;flex-direction:column;align-items:center;
+ gap:1px;text-align:center;white-space:nowrap;
+ overflow:visible;line-height:1.3;padding:2px 0}
+#comboGroups .citem .p-from{
+ color:var(--mut);font-weight:700;
+ font-size:11px;font-size:clamp(10px,7cqw,12px)}
+#comboGroups .citem .p-main{
+ display:flex;align-items:baseline;justify-content:center;
+ flex-wrap:nowrap;white-space:nowrap;max-width:100%}
+#comboGroups .citem .p-main b{
+ white-space:nowrap;padding-right:2px;
+ font-size:15px;font-size:clamp(14px,11.5cqw,18px)}
+#comboGroups .citem .p-main.contact b{
+ font-size:13px;font-size:clamp(12.5px,10cqw,16px)}
+#comboGroups .citem .p-unit{
+ color:var(--mut);font-weight:700;margin-left:3px;
+ white-space:nowrap;
+ font-size:11px;font-size:clamp(10px,7cqw,12px)}
+#comboGroups .citem .qty{
+ width:min(116px,100%);margin:10px auto 8px;
+ align-self:center}
+#comboGroups .citem .qty button{flex:1 1 0;width:auto}
+#comboGroups .citem .pick{
+ align-self:center;width:min(116px,100%);min-width:0}
+@media(max-width:760px){
+ #comboGroups .citem .qty{width:min(108px,100%);
+  margin:8px auto 7px}
+ #comboGroups .citem .pick{width:min(108px,100%)}
+}
+#combo .combo-preview .pv-grp{
+ display:flex;align-items:center;gap:7px}
+#combo .combo-preview .pv-grp .pv-wave{
+ width:20px;height:20px;flex:0 0 auto}
+#combo .combo-preview .pv-art .pv-wave{
+ width:76px;height:76px}
+#combo .combo-preview .pv-stock{
+ white-space:nowrap;overflow:visible;line-height:1.4;
+ font-size:clamp(12.5px,3.6vw,14px)}
+#combo .combo-preview .pv-price{overflow:visible}
+#combo .combo-preview .pv-price b{
+ padding-right:2px;line-height:1.3;
+ font-size:clamp(19px,5.4vw,24px)}
 </style>
 </body>
 </html>
