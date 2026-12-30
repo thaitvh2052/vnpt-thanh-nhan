@@ -9896,7 +9896,7 @@ body.nh-app-open .nh-screen .drawer .sheet{max-height:min(560px,68dvh)}
 #nhAppRoot .tslider.settling .thumb,#nhAppRoot .tslider.settling .fill{transition:left .16s ease,width .16s ease}#nhAppRoot .tslider .track{position:absolute;left:0;right:0;top:46px;height:10px;transform:translateY(-50%);border-radius:6px;background:var(--sky2)}#nhAppRoot .tslider .fill{position:absolute;top:46px;height:10px;transform:translateY(-50%);border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--blue3))}#nhAppRoot .tslider .tick{position:absolute;top:46px;width:3px;height:3px;border-radius:50%;background:#9db0c6;transform:translate(-50%,-50%);pointer-events:none}#nhAppRoot .tslider .tick.in{background:#fff}#nhAppRoot .tslider .thumb{position:absolute;top:46px;width:36px;height:36px;transform:translate(-50%,-50%);border-radius:12px;background:#fff;border:2.2px solid var(--blue);box-shadow:0 5px 14px rgba(0,87,184,.28);display:grid;place-items:center;color:var(--blue);z-index:2;touch-action:none;padding:0}#nhAppRoot .tslider .thumb svg{width:15px;height:15px;stroke-width:2.4}#nhAppRoot .tslider .thumb:active,#nhAppRoot .tslider .thumb.drag{background:var(--sky)}/* chọn Hôm nay: đầu bắt đầu nhảy cứng vào đúng giờ hiện tại của máy,
    tô xanh đặc kèm ổ khóa nhỏ cho thấy kéo không được; đầu kia vẫn kéo */
 #nhAppRoot .tslider .thumb.locked{background:linear-gradient(160deg,var(--blue3),var(--blue2));border-color:var(--blue2);color:#fff;cursor:default}#nhAppRoot .tslider .thumb.locked:active{background:linear-gradient(160deg,var(--blue3),var(--blue2))}#nhAppRoot .tslider .thumb.locked::after{content:"";position:absolute;right:-7px;bottom:-7px;width:16px;height:16px;border-radius:6px;border:1.6px solid #fff;box-shadow:0 3px 8px rgba(0,63,143,.35);background:var(--blue2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/10px no-repeat}/* giờ hiện ngay trên đầu kéo, kéo tới đâu hiện tới đó */
-#nhAppRoot .tslider .tbub{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:transparent;border:1.6px solid var(--blue);color:var(--blue2);font-size:12px;font-weight:800;padding:3px 7px;border-radius:9px;white-space:nowrap;pointer-events:none;transition:transform .12s ease}#nhAppRoot .tslider .thumb.drag .tbub{transform:translateX(-50%) scale(1.22)}#nhAppRoot .tslider .thumb:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}#nhAppRoot .tlabels{position:relative;height:18px;margin:0 17px}#nhAppRoot .tlabels span{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}/* chạm chọn mục nào, mục đó hiện dấu check trắng */
+#nhAppRoot .tslider .tbub{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(calc(-50% + var(--bub-x,0px)));background:transparent;border:1.6px solid var(--blue);color:var(--blue2);font-size:12px;font-weight:800;line-height:1.2;letter-spacing:.01em;padding:3px 7px;border-radius:9px;white-space:nowrap;pointer-events:none;transition:transform .12s ease}#nhAppRoot .tslider .thumb.drag .tbub{transform:translateX(calc(-50% + var(--bub-x,0px))) scale(1.22)}#nhAppRoot .tslider .thumb:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}#nhAppRoot .tlabels{position:relative;height:18px;margin:0 17px}#nhAppRoot .tlabels span{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}/* chạm chọn mục nào, mục đó hiện dấu check trắng */
 #nhAppRoot .bookdays button.on::after,#nhAppRoot .chip.sel::after{content:"";width:15px;height:15px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.5 5 5L19.5 7'/%3E%3C/svg%3E") center/contain no-repeat}#nhAppRoot .field.sm{min-height:44px;padding:10px 13px}#nhAppRoot label.lb.wrap{white-space:normal;line-height:1.45}/* nhãn địa chỉ ngắt đúng hai dòng: dòng trên Địa chỉ / ghi chú,
    dòng dưới mở ngoặc (nếu định vị sai có thể sửa lại cho đúng) */
 #nhAppRoot label.lb.addr-lb{align-items:flex-start;white-space:normal;line-height:1.4}#nhAppRoot label.lb.addr-lb svg{margin-top:1px}#nhAppRoot .addr-note{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:1px;white-space:nowrap}/* định vị xong địa chỉ tự dán vào ô này, chọn việc xong dòng việc tự
@@ -12319,6 +12319,39 @@ document.getElementById('clearDone').addEventListener('click', function(){
       tLabels.appendChild(lab);
     }
   }
+  /* Hai nhãn giờ trong suốt chỉ viền nằm trên hai đầu kéo: khi hai đầu
+     kéo gần nhau, nhãn tự né sang hai phía cho khỏi chồng chữ lên nhau
+     (vẫn đọc rõ từng số), đồng thời kẹp trong khung thanh trượt để
+     nhãn ở hai đầu mép 7h / 19h không tràn ra ngoài thẻ. Đang kéo,
+     nhãn phóng 1.22 lần nên bề rộng tính cả phần phóng đó. */
+  function layoutBubbles(vFrom, vTo){
+    var W = slider.clientWidth;
+    if (!W) return; /* màn hình đang ẩn: hiện lên ResizeObserver gọi lại */
+    var bFrom = thumbFrom.querySelector('.tbub'),
+        bTo = thumbTo.querySelector('.tbub');
+    var wFrom = bFrom.offsetWidth * (thumbFrom.classList.contains('drag') ? 1.22 : 1),
+        wTo = bTo.offsetWidth * (thumbTo.classList.contains('drag') ? 1.22 : 1);
+    var xFrom = (vFrom - TMIN) / (TMAX - TMIN) * W,
+        xTo = (vTo - TMIN) / (TMAX - TMIN) * W;
+    /* nhãn được lấn tối đa 14px ra ngoài mép thanh, vẫn trong lề thẻ */
+    var loFrom = wFrom / 2 - 14, hiFrom = W - wFrom / 2 + 14,
+        loTo = wTo / 2 - 14, hiTo = W - wTo / 2 + 14;
+    var need = (wFrom + wTo) / 2 + 6; /* khoảng cách tâm tối thiểu, chừa 6px */
+    var cFrom = xFrom, cTo = xTo;
+    if (cTo - cFrom < need) {
+      var mid = (cFrom + cTo) / 2;
+      cFrom = mid - need / 2;
+      cTo = mid + need / 2;
+    }
+    cFrom = Math.max(loFrom, Math.min(cFrom, hiFrom));
+    cTo = Math.max(loTo, Math.min(cTo, hiTo));
+    if (cTo - cFrom < need) { /* bị kẹp ở một mép thì đẩy nhãn kia ra thêm */
+      cTo = Math.min(hiTo, cFrom + need);
+      if (cTo - cFrom < need) cFrom = Math.max(loFrom, cTo - need);
+    }
+    bFrom.style.setProperty('--bub-x', (cFrom - xFrom).toFixed(1) + 'px');
+    bTo.style.setProperty('--bub-x', (cTo - xTo).toFixed(1) + 'px');
+  }
   /* vFrom/vTo là vị trí đầu kéo bám theo ngón tay cho mượt, không giật từng
      nấc; chữ giờ vẫn khựng từng nấc 30 phút, thả tay đầu kéo mới về đúng nấc */
   function renderSlider(vFrom, vTo){
@@ -12330,6 +12363,7 @@ document.getElementById('clearDone').addEventListener('click', function(){
     tfill.style.width = ((vTo - vFrom) / (TMAX - TMIN) * 100) + '%';
     thumbFrom.querySelector('.tbub').textContent = fmtT(tFrom);
     thumbTo.querySelector('.tbub').textContent = fmtT(tTo);
+    layoutBubbles(vFrom, vTo);
     thumbFrom.setAttribute('aria-valuenow', tFrom / 60);
     thumbFrom.setAttribute('aria-valuetext', fmtT(tFrom));
     thumbTo.setAttribute('aria-valuenow', tTo / 60);
@@ -12435,6 +12469,16 @@ document.getElementById('clearDone').addEventListener('click', function(){
     beginDrag(which, which === 'from' ? thumbFrom : thumbTo, e, false);
   });
   renderSlider();
+  /* Thanh trượt đổi bề rộng (mở màn Lịch hẹn, xoay máy, đổi cỡ khung)
+     thì canh lại hai nhãn giờ ngay, khỏi chờ chạm kéo mới hết chồng */
+  if (window.ResizeObserver) {
+    new ResizeObserver(function(){
+      if (!timesBox.classList.contains('dragging')) renderSlider();
+    }).observe(slider);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ renderSlider(); });
+  }
   /* Giờ khác: một hàng ngang dãy số kiểu đồng hồ, thay thế ngay chỗ
      thanh kéo, không mở lịch của điện thoại. Ngày, giờ, phút kéo đẩy
      lên xuống để chọn; tháng/năm đứng yên bên cạnh ngày. Ngày chỉ kéo
