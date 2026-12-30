@@ -17205,5 +17205,111 @@ footer.foot-simple .foot-demo{order:4;justify-self:start;
  footer.foot-simple .foot-row{column-gap:10px}
 }
 </style>
+<style id="chan-trang-gon-20261230">
+/* ===== Chân trang làm lại gọn một cụm (ý người dùng
+   30/12/2026) =====
+   Trước đây chân trang bị nhiều lớp cũ chồng nhau kéo giãn:
+   link Zalo / Cơ quan / Hướng dẫn cách xa nhau, rớt hàng,
+   khoảng trống trên dưới quá nhiều, máy tính xem bị nhảy.
+   Nay một bố cục duy nhất dùng chung máy tính + điện thoại,
+   khóa trong khung, không co giãn nhảy chữ:
+   hàng 1 dòng ©, hàng 2 ba nút Zalo · Cơ quan · Hướng dẫn
+   sát nhau một hàng, hàng 3 nút Nội bộ + chữ Web demo giới
+   thiệu cùng hàng canh giữa chiều cao nút. Cả cụm canh giữa,
+   khoảng cách các hàng chỉ 7px, đệm chân trang gọn. */
+footer.foot-simple{margin-top:24px!important;
+ padding:16px 0 calc(16px + max(env(safe-area-inset-bottom,0px),
+  var(--bottom-padding,0px)))!important}
+footer.foot-simple .foot-row{display:grid!important;
+ grid-template-columns:auto auto;justify-content:center;
+ justify-items:center;align-items:center;
+ column-gap:10px;row-gap:7px;text-align:center;
+ max-width:560px;margin:0 auto;padding:0 14px!important;
+ box-sizing:border-box}
+footer.foot-simple .foot-copy{grid-column:1/-1;order:1;margin:0;
+ font-size:12.5px;line-height:1.35;white-space:nowrap;
+ max-width:100%}
+footer.foot-simple .foot-links{grid-column:1/-1;order:2;
+ display:flex!important;flex-direction:row!important;
+ flex-wrap:nowrap!important;justify-content:center;
+ align-items:center;gap:6px!important;margin:0!important;
+ width:auto;max-width:100%;white-space:nowrap}
+footer.foot-simple .foot-links a,
+footer.foot-simple .foot-links button{flex:0 0 auto;
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:5px;height:38px;min-height:38px;margin:0;
+ padding:0 12px!important;font-size:13px;font-weight:800;
+ line-height:1.2;white-space:nowrap!important;
+ color:#fff;text-decoration:none;cursor:pointer;
+ background:rgba(255,255,255,.09);
+ border:1px solid rgba(255,255,255,.38);border-radius:10px}
+footer.foot-simple .foot-links a:hover,
+footer.foot-simple .foot-links button:hover,
+footer.foot-simple .foot-links a:focus-visible,
+footer.foot-simple .foot-links button:focus-visible{
+ background:rgba(255,255,255,.2);text-decoration:none}
+footer.foot-simple .foot-links .fic{display:inline-flex;
+ flex:0 0 auto;align-items:center}
+footer.foot-simple .foot-links .fic svg{width:16px;height:16px;
+ display:block}
+footer.foot-simple .foot-login{order:3;justify-self:end;
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:6px;height:40px;min-height:40px;margin:0!important;
+ padding:0 20px!important;font-size:14px;font-weight:900;
+ line-height:1.2;white-space:nowrap}
+footer.foot-simple .foot-demo{order:4;justify-self:start;
+ align-self:center;margin:0;font-size:12.5px;font-weight:700;
+ line-height:1.3;white-space:nowrap!important;text-align:left}
+@media(max-width:380px){
+ footer.foot-simple .foot-links a,
+ footer.foot-simple .foot-links button{padding:0 9px!important;
+  font-size:12.5px}
+ footer.foot-simple .foot-login{padding:0 16px!important}
+ footer.foot-simple .foot-demo{font-size:12px}
+}
+</style>
+<style id="dau-xanh-sat-mi-20261230">
+/* ===== Xóa khoảng xanh trống trên đầu app (ý người dùng
+   30/12/2026) =====
+   Trên điện thoại thật, đệm trên của đầu xanh trước đây tính
+   theo chiều cao máy (2.7svh, tối đa 6.216cqw) cộng vùng an
+   toàn, nên phía trên logo VNPT hở một khoảng xanh trống rất
+   lớn, khối VNPT + Dương Thanh Nhàn + nhân viên kỹ thuật bị
+   đẩy xuống thấp, phần dưới mất chỗ. Nay bỏ hẳn phần đệm
+   theo chiều cao máy và vùng an toàn: đầu xanh chỉ chừa một
+   mép nhỏ sát mí trên, khối logo/tên/tiêu đề đẩy lên trên
+   cùng ở MỌI màn hình (trang chủ, Gói dịch vụ, Lịch hẹn, Báo
+   hỏng, Liên hệ, Tôi và các màn dịch vụ bên trong đều chung
+   một chuẩn), đệm dưới đầu xanh và phần thẻ trắng chồng lên
+   cũng thu lại tương ứng để khoảng xanh dư phía dưới dòng
+   tên/số điện thoại không còn, phần nội dung dưới lòi thêm.
+   Khung máy demo trên máy tính giữ nguyên. */
+@media(max-width:700px){
+ #nhAppRoot .head{padding:1.08cqw 4.324cqw 6.216cqw;
+  border-radius:0 0 4.865cqw 4.865cqw}
+ #nhAppRoot .head-flat{padding-bottom:2.162cqw}
+ #nhAppRoot [data-screen="noibo"] .head{padding-bottom:6.216cqw}
+ #nhAppRoot .toprow{min-height:7.568cqw}
+ #nhAppRoot .logo img{height:6.216cqw}
+ #nhAppRoot .webbtn{height:7.568cqw}
+ #nhAppRoot .bell,#nhAppRoot .back{width:7.568cqw;height:7.568cqw}
+ #nhAppRoot .hello{margin-top:1.081cqw;line-height:1.22}
+ #nhAppRoot .hello b{line-height:1.18}
+ #nhAppRoot .hello span{line-height:1.22}
+ #nhAppRoot .home-menu,#nhAppRoot .sheet{margin-top:-4.595cqw}
+ #nhAppRoot .detail .sheet{margin-top:2.162cqw}
+ #nhAppRoot .body{padding-top:2.703cqw}
+ /* trang chủ có quy tắc riêng cũ mạnh hơn quy tắc chung ở
+    trên, ghi rõ lại tại đây cho khối VNPT + tên sát mí trên
+    đúng như các màn bên trong */
+ #nhAppRoot [data-screen="home"] .head{padding-bottom:6.216cqw}
+ #nhAppRoot [data-screen="home"] .logo img{height:6.216cqw}
+ #nhAppRoot [data-screen="home"] .webbtn{height:7.568cqw}
+ #nhAppRoot [data-screen="home"] .bell{width:7.568cqw;height:7.568cqw}
+ #nhAppRoot [data-screen="home"] .hello{margin-top:1.081cqw;line-height:1.22}
+ #nhAppRoot [data-screen="home"] .hello b{line-height:1.18}
+ #nhAppRoot [data-screen="home"] .home-menu{margin-top:-4.595cqw}
+}
+</style>
 </body>
 </html>
