@@ -10294,6 +10294,7 @@ body.nh-app-open .nh-screen .drawer .sheet{max-height:min(560px,68dvh)}
                       <button type="button" class="thumb" id="thumbTo" role="slider" aria-label="Giờ kết thúc" aria-valuemin="7" aria-valuemax="19" aria-valuenow="10" aria-valuetext="10:00"><span class="tbub">10:00</span><svg class="ic" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
                     </div>
                     <div class="tlabels" id="tlabels" aria-hidden="true"></div>
+                    <p class="past-frame-note" id="pastFrameNote" role="status" aria-live="polite" hidden>Đã quá giờ hôm nay</p>
                   </div>
                   <div class="tswap-pane" id="bookOtherAtWrap" hidden>
                     <div class="pickframe">
@@ -12360,14 +12361,38 @@ document.getElementById('clearDone').addEventListener('click', function(){
      kéo điều chỉnh được, đầu bắt đầu khựng lại về nấc 30 phút gần nhất. */
   var startLocked = false;
   /* Bấm Hôm nay (hoặc chọn đúng hôm nay trong lịch tháng) mà giờ máy
-     đã vượt khung giờ hẹn (qua 19h) thì báo gọn một câu trong khung
-     thông báo nổi của app: hiện lên rồi tự biến, không chặn thao tác,
-     vẫn để anh/chị tự chuyển sang Ngày mai / Ngày kia. */
+     đã vượt khung giờ hẹn (qua 19h) thì câu "Đã quá giờ hôm nay" hiện
+     ngay khoảng trống dưới đầu 18–19h của thanh kéo (ý anh 30/12/2026
+     tối), nháy nhẹ cho dễ thấy trong 10 giây rồi tự tắt; anh/chị chạm,
+     gõ phím hay cuộn bất cứ đâu là câu tắt ngay, không chặn thao tác,
+     vẫn tự chuyển sang Ngày mai / Ngày kia được. */
+  var pastNote = document.getElementById('pastFrameNote'),
+      pastNoteTimer = null;
+  function hidePastFrameNote(){
+    if (!pastNote || pastNote.hidden) return;
+    pastNote.hidden = true;
+    pastNote.classList.remove('on');
+    clearTimeout(pastNoteTimer); pastNoteTimer = null;
+    document.removeEventListener('pointerdown', hidePastFrameNote, true);
+    document.removeEventListener('keydown', hidePastFrameNote, true);
+    document.removeEventListener('wheel', hidePastFrameNote, true);
+  }
   function notifyTodayPastFrame(){
     var now = new Date();
-    if (now.getHours() * 60 + now.getMinutes() >= TMAX) {
-      toast('Đã quá giờ hôm nay');
+    if (now.getHours() * 60 + now.getMinutes() < TMAX) {
+      hidePastFrameNote();
+      return;
     }
+    if (!pastNote) { toast('Đã quá giờ hôm nay'); return; }
+    pastNote.hidden = false;
+    pastNote.classList.remove('on');
+    void pastNote.offsetWidth; /* bấm lại Hôm nay là nháy lại từ đầu */
+    pastNote.classList.add('on');
+    clearTimeout(pastNoteTimer);
+    pastNoteTimer = setTimeout(hidePastFrameNote, 10000);
+    document.addEventListener('pointerdown', hidePastFrameNote, true);
+    document.addEventListener('keydown', hidePastFrameNote, true);
+    document.addEventListener('wheel', hidePastFrameNote, true);
   }
   function minTo(){ /* giờ kết thúc sớm nhất, vẫn rơi đúng nấc 30 phút */
     return Math.min(TMAX, Math.ceil((tFrom + TGAP) / TSTEP) * TSTEP);
@@ -18925,6 +18950,58 @@ footer.foot-simple{margin-bottom:var(--frame-pad)}
  .hero-l{padding-left:14px;padding-right:14px}
  .hero-r{margin:10px 0 0}
 }
+</style>
+<style id="bao-qua-gio-duoi-thanh-gio-20261230">
+/* Câu "Đã quá giờ hôm nay" nằm ngay khoảng trống dưới đầu
+   18–19h của thanh kéo khung giờ hẹn, canh giữa khoảng
+   trống giữa hàng nhãn giờ và mục Họ tên (ý anh 30/12/2026
+   tối): chỉ một câu chữ đỏ chèn vào khoảng trống sẵn có,
+   không khung không nền như các thông báo khác, nháy nhẹ
+   10 giây rồi tắt, có thao tác là tắt ngay (phần tắt nằm ở
+   notifyTodayPastFrame). Chữ nổi trên khoảng trống sẵn có
+   nên không đẩy nội dung, không bung khung; không nhận
+   chạm nên không chặn thao tác. */
+#nhAppRoot #sliderPane{position:relative}
+#nhAppRoot .past-frame-note{position:absolute;right:4.595cqw;
+ top:calc(100% - 1.351cqw);margin:0;z-index:3;
+ font-size:3.514cqw;font-weight:800;line-height:1.25;
+ color:#d90429;white-space:nowrap;pointer-events:none;
+ text-shadow:0 1px 10px rgba(255,255,255,.95),
+  0 0 3px rgba(255,255,255,.95)}
+#nhAppRoot .past-frame-note[hidden]{display:none}
+#nhAppRoot .past-frame-note.on{
+ animation:nhapp-pastblink 1.1s ease-in-out infinite}
+@keyframes nhapp-pastblink{
+ 0%,100%{opacity:1}50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){
+ #nhAppRoot .past-frame-note.on{animation:none}}
+</style>
+<style id="con-lan-mau-lot-20261230">
+/* Chỗ nào có con lăn thì tô màu lợt ở chỗ đó (ý anh
+   30/12/2026 tối): ba cột lăn ngày / giờ / phút của Giờ
+   khác mỗi cột một nền xanh lợt bo góc, nhìn là biết đặt
+   tay vào lăn; hàng đang chọn vẫn sáng hơn nhờ dải trắng
+   phía sau hiện qua lớp màu lợt. Chỉ đổi màu nền cột,
+   không đổi kích thước nên khung không bung, chữ vẫn trọn. */
+#nhAppRoot .wheel{
+ background:linear-gradient(180deg,
+  rgba(147,197,247,.58),rgba(199,227,253,.4) 50%,
+  rgba(147,197,247,.58));
+ box-shadow:inset 0 0 0 .432cqw rgba(0,87,184,.22)}
+#nhAppRoot .wheel.dragging{
+ background:linear-gradient(180deg,
+  rgba(120,180,242,.7),rgba(174,214,251,.5) 50%,
+  rgba(120,180,242,.7))}
+/* lớp mờ hai đầu con lăn để trong hơn, không phủ mất màu
+   lợt của cột lăn ở hàng số trên/dưới */
+#nhAppRoot .wheels::before{
+ background:linear-gradient(rgba(244,249,255,.45),
+  rgba(244,249,255,0))}
+#nhAppRoot .wheels::after{
+ background:linear-gradient(rgba(244,249,255,0),
+  rgba(244,249,255,.45))}
+#nhAppRoot .witem{color:#6d8cae}
+#nhAppRoot .witem small{color:#6d8cae}
 </style>
 </body>
 </html>
