@@ -16410,34 +16410,34 @@ header .brand b,header .brand small{white-space:nowrap;overflow:hidden}
 @media(max-width:760px){.searchbar .sel1-wrap{display:none}}
 .field .sel1-wrap{margin-top:6px}
 /* Khung giỏ: kéo dời ở tiêu đề, kéo rộng/cao ở mép + góc */
-#cartDrawer .sheet{position:relative;max-width:calc(100vw - 16px)}
-#cartDrawer .sheet-h{cursor:grab;touch-action:none;user-select:none;
+.drawer#cartDrawer .sheet{position:relative;max-width:calc(100vw - 16px)}
+.drawer#cartDrawer .sheet-h{cursor:grab;touch-action:none;user-select:none;
  -webkit-user-select:none;gap:8px;padding-top:20px!important}
-#cartDrawer .sheet-h:active{cursor:grabbing}
-#cartDrawer .sheet-h b{min-width:0;white-space:nowrap;overflow:hidden;
+.drawer#cartDrawer .sheet-h:active{cursor:grabbing}
+.drawer#cartDrawer .sheet-h b{min-width:0;white-space:nowrap;overflow:hidden;
  font-size:clamp(13px,4vw,15.5px)}
-#cartDrawer .sheet-b{flex:1 1 auto;min-height:0;overflow-y:auto}
-#cartDrawer .sheet-f{padding-right:54px!important}
-#cartDrawer .cart-drag-hint{flex:0 0 auto;font-size:10.5px;font-weight:800;
+.drawer#cartDrawer .sheet-b{flex:1 1 auto;min-height:0;overflow-y:auto}
+.drawer#cartDrawer .sheet-f{padding-right:54px!important}
+.drawer#cartDrawer .cart-drag-hint{flex:0 0 auto;font-size:10.5px;font-weight:800;
  color:var(--mut);white-space:nowrap;border:1.5px dashed var(--line);
  border-radius:999px;padding:2px 8px;line-height:1.5}
-#cartDrawer.dragging .sheet,#cartDrawer.resizing .sheet{
+.drawer#cartDrawer.dragging .sheet,.drawer#cartDrawer.resizing .sheet{
  box-shadow:0 22px 50px rgba(0,58,112,.35)}
-#cartDrawer .cart-rz{position:absolute;z-index:8;border:0;margin:0;padding:0;
+.drawer#cartDrawer .cart-rz{position:absolute;z-index:8;border:0;margin:0;padding:0;
  background:transparent;cursor:pointer;touch-action:none;
  -webkit-tap-highlight-color:transparent;display:grid;place-items:center}
-#cartDrawer .cart-rz:focus-visible{outline:2px solid rgba(0,104,181,.7);outline-offset:-2px}
-#cartDrawer .cart-rz-top{top:0;left:50%;transform:translateX(-50%);
+.drawer#cartDrawer .cart-rz:focus-visible{outline:2px solid rgba(0,104,181,.7);outline-offset:-2px}
+.drawer#cartDrawer .cart-rz-top{top:0;left:50%;transform:translateX(-50%);
  width:118px;height:20px;cursor:ns-resize}
-#cartDrawer .cart-rz-top i{display:block;width:48px;height:5px;border-radius:999px;
+.drawer#cartDrawer .cart-rz-top i{display:block;width:48px;height:5px;border-radius:999px;
  background:var(--blue,#0068b5);opacity:.5;transition:width .15s ease,opacity .15s ease}
-#cartDrawer .cart-rz-top:hover i,#cartDrawer .cart-rz-top:active i{width:62px;opacity:1}
-#cartDrawer .cart-rz-right{right:0;top:50%;transform:translateY(-50%);
+.drawer#cartDrawer .cart-rz-top:hover i,.drawer#cartDrawer .cart-rz-top:active i{width:62px;opacity:1}
+.drawer#cartDrawer .cart-rz-right{right:0;top:50%;transform:translateY(-50%);
  width:20px;height:88px;cursor:ew-resize}
-#cartDrawer .cart-rz-right i{display:block;width:5px;height:48px;border-radius:999px;
+.drawer#cartDrawer .cart-rz-right i{display:block;width:5px;height:48px;border-radius:999px;
  background:var(--blue,#0068b5);opacity:.45;transition:height .15s ease,opacity .15s ease}
-#cartDrawer .cart-rz-right:hover i,#cartDrawer .cart-rz-right:active i{height:62px;opacity:1}
-#cartDrawer .cart-rz-corner{right:5px;bottom:5px;width:38px;height:38px;
+.drawer#cartDrawer .cart-rz-right:hover i,.drawer#cartDrawer .cart-rz-right:active i{height:62px;opacity:1}
+.drawer#cartDrawer .cart-rz-corner{right:5px;bottom:5px;width:38px;height:38px;
  border-radius:12px;cursor:nwse-resize;color:#fff;font-size:18px;font-weight:900;
  line-height:1;background:linear-gradient(145deg,rgba(0,104,181,.94),rgba(0,58,112,.94));
  box-shadow:0 6px 16px rgba(0,58,112,.35)}
@@ -16449,7 +16449,7 @@ header .brand b,header .brand small{white-space:nowrap;overflow:hidden}
 .foot-demo{display:block;font-size:12.5px;font-weight:700;opacity:.85;
  text-align:center;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){
- #cartDrawer .cart-rz i,.sel1-btn .sel1-chev{transition:none}}
+ .drawer#cartDrawer .cart-rz i,.sel1-btn .sel1-chev{transition:none}}
 </style>
 <script id="toi-uu-chot-nhan-20261229-js">
 (function(){
@@ -16727,11 +16727,11 @@ header nav a{white-space:nowrap!important}
 .sel1-opt,.sel1-btn{white-space:nowrap!important}
 .sel1-opt .sel1-tx{overflow:hidden;text-overflow:ellipsis}
 /* Giỏ: bung/kéo trong khung, nút chân giỏ đều nhau một dòng */
-#cartDrawer .sheet{max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px);overflow:hidden}
-#cartDrawer .sheet-b{overflow-y:auto;min-height:0}
-#cartDrawer .sheet-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
-#cartDrawer .sheet-f .total,#cartDrawer .sheet-f .small-note{grid-column:1/-1}
-#cartDrawer .sheet-f .btn{width:100%;height:44px;min-height:44px;margin:0!important;padding:0 10px!important}
+.drawer#cartDrawer .sheet{max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px);overflow:hidden}
+.drawer#cartDrawer .sheet-b{overflow-y:auto;min-height:0}
+.drawer#cartDrawer .sheet-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.drawer#cartDrawer .sheet-f .total,.drawer#cartDrawer .sheet-f .small-note{grid-column:1/-1}
+.drawer#cartDrawer .sheet-f .btn{width:100%;height:44px;min-height:44px;margin:0!important;padding:0 10px!important}
 /* Chân trang: thứ tự đúng chuẩn, nút đều không méo */
 footer.foot-simple .foot-row{align-items:center;text-align:center;gap:8px!important}
 footer.foot-simple .foot-copy{order:1;max-width:100%;text-wrap:balance}
@@ -17260,10 +17260,34 @@ footer.foot-simple .foot-login{order:3;justify-self:end;
 footer.foot-simple .foot-demo{order:4;justify-self:start;
  align-self:center;margin:0;font-size:12.5px;font-weight:700;
  line-height:1.3;white-space:nowrap!important;text-align:left}
+@media(max-width:760px){
+ /* Điện thoại thật: hàng Zalo · Cơ quan · Hướng dẫn trước đây
+    rộng hơn khung, hai đầu sát/cắt mép màn hình và nút Hướng
+    dẫn bị cụm nút nổi App Thanh Nhàn + lên/xuống ở cạnh phải
+    đè lên (ý người dùng 30/12/2026). Nay cả cụm chân trang
+    nằm gọn trong một hộp có lề trái 10px và chừa 46px bên
+    phải cho cụm nút nổi, ba nút chia đều bề ngang còn lại,
+    chữ/icon co theo màn hình nên không tràn, không cấn mép,
+    không bị nút nổi che ở mọi cỡ máy. */
+ footer.foot-simple{overflow:hidden}
+ footer.foot-simple .foot-row{width:100%;max-width:100%;
+  padding:0 46px 0 10px!important}
+ footer.foot-simple .foot-copy{justify-self:stretch;
+  font-size:clamp(11.5px,3.5vw,12.5px)}
+ footer.foot-simple .foot-links{justify-self:stretch;
+  width:100%;min-width:0}
+ footer.foot-simple .foot-links a,
+ footer.foot-simple .foot-links button{flex:1 1 0;min-width:0;
+  padding:0 6px!important;gap:4px;
+  font-size:clamp(12px,3.6vw,13px);letter-spacing:-.01em;
+  overflow:hidden}
+ footer.foot-simple .foot-links .fic svg{width:15px;height:15px}
+}
 @media(max-width:380px){
  footer.foot-simple .foot-links a,
- footer.foot-simple .foot-links button{padding:0 9px!important;
-  font-size:12.5px}
+ footer.foot-simple .foot-links button{padding:0 4px!important;
+  gap:3px}
+ footer.foot-simple .foot-links .fic svg{width:14px;height:14px}
  footer.foot-simple .foot-login{padding:0 16px!important}
  footer.foot-simple .foot-demo{font-size:12px}
 }
@@ -17310,6 +17334,24 @@ footer.foot-simple .foot-demo{order:4;justify-self:start;
  #nhAppRoot [data-screen="home"] .hello b{line-height:1.18}
  #nhAppRoot [data-screen="home"] .home-menu{margin-top:-4.595cqw}
 }
+</style>
+<style id="gio-hai-nut-khong-tran-20261230">
+/* Hai nút chân giỏ không tràn chữ (ý người dùng 30/12/2026):
+   giỏ web và giỏ app trùng id cartDrawer, trước đây CSS giỏ web
+   (lưới 2 cột + đệm phải 54px của chân giỏ web) rò sang giỏ
+   app, bóp hàng hai nút "Sao chép đơn / Gửi đơn cho kỹ thuật"
+   vào nửa khung nên chữ tràn, chồng nhau, nhảy ra ngoài mép.
+   Nay CSS giỏ web đã khoanh vào .drawer#cartDrawer (giỏ app là
+   .cartdrawer) nên hai giỏ không đụng nhau nữa. Thêm chốt:
+   khung giỏ app bị kéo hẹp thì hai nút tự xuống hàng, mỗi nút
+   trọn một hàng, chữ một dòng nằm gọn trong nút; giỏ web nút
+   gửi đơn được cột rộng hơn và cao tự giãn theo chữ. */
+#nhAppRoot .cartdrawer .sheet-f .fbtns{flex-wrap:wrap}
+#nhAppRoot .cartdrawer .sheet-f .fbtn{flex:1 1 32cqw;min-width:0;overflow:hidden}
+#nhAppRoot .cartdrawer .sheet-f .fbtn.solid{flex:1.45 1 42cqw}
+.drawer#cartDrawer .sheet-f{grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr)}
+.drawer#cartDrawer .sheet-f .btn{height:auto;min-height:44px;min-width:0;overflow:hidden;padding:8px 10px!important}
+.drawer#cartDrawer .sheet-f .btn span{min-width:0;overflow-wrap:break-word}
 </style>
 </body>
 </html>
