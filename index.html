@@ -9891,12 +9891,12 @@ body.nh-app-open .nh-screen .drawer .sheet{max-height:min(560px,68dvh)}
    cũng không rớt dòng, không đẩy thanh kéo xuống làm màn hình giật.
    Nút Giờ khác nằm ngay sau thời lượng (sau "5 giờ 30 phút"): lúc đang kéo
    thì ẩn, thả tay xong nó nhảy ra ngay chỗ đó để bấm chọn giờ khác */
-#nhAppRoot .trange-head{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin-bottom:2px;height:34px}#nhAppRoot .trange-val{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(90deg,var(--blue),var(--blue3));color:#fff;font-weight:800;font-size:13px;padding:7px 8px;border-radius:11px;white-space:nowrap;flex:none}#nhAppRoot .trange-val svg{width:15px;height:15px}#nhAppRoot .trange-val::after{content:"";width:13px;height:13px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.5 5 5L19.5 7'/%3E%3C/svg%3E") center/contain no-repeat}#nhAppRoot .trange-dur{color:var(--mut);font-size:11px;font-weight:700;white-space:nowrap;flex:none}#nhAppRoot .trange-other{background:#fff;border:1.6px solid var(--line);border-radius:10px;min-height:34px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px;padding:5px 7px;flex:none;white-space:nowrap;transform-origin:left center;transition:opacity .18s ease,transform .18s ease}#nhAppRoot .timerange.dragging .trange-other{opacity:0;transform:translateY(5px) scale(.9);pointer-events:none}@media (max-width:370px){#nhAppRoot .trange-head{gap:4px}#nhAppRoot .trange-val{font-size:11.5px;padding:6px 6px}#nhAppRoot .trange-val svg{width:13px;height:13px}#nhAppRoot .trange-dur{font-size:10px}#nhAppRoot .trange-other{font-size:10.5px;padding:5px 5px}#nhAppRoot .trange-other svg{width:12px;height:12px}
+#nhAppRoot .trange-head{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin-bottom:2px;height:34px}#nhAppRoot .trange-val{display:inline-flex;align-items:center;gap:4px;background:transparent;border:1.6px solid var(--blue);color:var(--blue2);font-weight:800;font-size:13px;padding:6px 8px;border-radius:11px;white-space:nowrap;flex:none}#nhAppRoot .trange-val svg{width:15px;height:15px}#nhAppRoot .trange-val::after{content:"";width:13px;height:13px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230057b8' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.5 5 5L19.5 7'/%3E%3C/svg%3E") center/contain no-repeat}#nhAppRoot .trange-dur{color:var(--mut);font-size:11px;font-weight:700;white-space:nowrap;flex:none}#nhAppRoot .trange-other{background:#fff;border:1.6px solid var(--line);border-radius:10px;min-height:34px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px;padding:5px 7px;flex:none;white-space:nowrap;transform-origin:left center;transition:opacity .18s ease,transform .18s ease}#nhAppRoot .timerange.dragging .trange-other{opacity:0;transform:translateY(5px) scale(.9);pointer-events:none}@media (max-width:370px){#nhAppRoot .trange-head{gap:4px}#nhAppRoot .trange-val{font-size:11.5px;padding:6px 6px}#nhAppRoot .trange-val svg{width:13px;height:13px}#nhAppRoot .trange-dur{font-size:10px}#nhAppRoot .trange-other{font-size:10.5px;padding:5px 5px}#nhAppRoot .trange-other svg{width:12px;height:12px}
 }#nhAppRoot .trange-other svg{width:13px;height:13px;color:var(--blue)}#nhAppRoot .trange-other.on{background:linear-gradient(90deg,var(--blue),var(--blue3));border-color:var(--blue);color:#fff}#nhAppRoot .trange-other.on svg{color:#fff}#nhAppRoot .trange-other.on::after{content:"";width:13px;height:13px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.5 5 5L19.5 7'/%3E%3C/svg%3E") center/contain no-repeat}#nhAppRoot .tslider{position:relative;height:70px;margin:0 17px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}/* thả tay xong đầu kéo mới trượt khựng vào đúng nấc 30 phút */
 #nhAppRoot .tslider.settling .thumb,#nhAppRoot .tslider.settling .fill{transition:left .16s ease,width .16s ease}#nhAppRoot .tslider .track{position:absolute;left:0;right:0;top:46px;height:10px;transform:translateY(-50%);border-radius:6px;background:var(--sky2)}#nhAppRoot .tslider .fill{position:absolute;top:46px;height:10px;transform:translateY(-50%);border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--blue3))}#nhAppRoot .tslider .tick{position:absolute;top:46px;width:3px;height:3px;border-radius:50%;background:#9db0c6;transform:translate(-50%,-50%);pointer-events:none}#nhAppRoot .tslider .tick.in{background:#fff}#nhAppRoot .tslider .thumb{position:absolute;top:46px;width:36px;height:36px;transform:translate(-50%,-50%);border-radius:12px;background:#fff;border:2.2px solid var(--blue);box-shadow:0 5px 14px rgba(0,87,184,.28);display:grid;place-items:center;color:var(--blue);z-index:2;touch-action:none;padding:0}#nhAppRoot .tslider .thumb svg{width:15px;height:15px;stroke-width:2.4}#nhAppRoot .tslider .thumb:active,#nhAppRoot .tslider .thumb.drag{background:var(--sky)}/* chọn Hôm nay: đầu bắt đầu nhảy cứng vào đúng giờ hiện tại của máy,
    tô xanh đặc kèm ổ khóa nhỏ cho thấy kéo không được; đầu kia vẫn kéo */
 #nhAppRoot .tslider .thumb.locked{background:linear-gradient(160deg,var(--blue3),var(--blue2));border-color:var(--blue2);color:#fff;cursor:default}#nhAppRoot .tslider .thumb.locked:active{background:linear-gradient(160deg,var(--blue3),var(--blue2))}#nhAppRoot .tslider .thumb.locked::after{content:"";position:absolute;right:-7px;bottom:-7px;width:16px;height:16px;border-radius:6px;border:1.6px solid #fff;box-shadow:0 3px 8px rgba(0,63,143,.35);background:var(--blue2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/10px no-repeat}/* giờ hiện ngay trên đầu kéo, kéo tới đâu hiện tới đó */
-#nhAppRoot .tslider .tbub{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:var(--blue2);color:#fff;font-size:12px;font-weight:800;padding:4px 8px;border-radius:9px;white-space:nowrap;pointer-events:none;transition:transform .12s ease}#nhAppRoot .tslider .tbub::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--blue2);border-bottom:0}#nhAppRoot .tslider .thumb.drag .tbub{transform:translateX(-50%) scale(1.22)}#nhAppRoot .tslider .thumb:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}#nhAppRoot .tlabels{position:relative;height:18px;margin:0 17px}#nhAppRoot .tlabels span{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}/* chạm chọn mục nào, mục đó hiện dấu check trắng */
+#nhAppRoot .tslider .tbub{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:transparent;border:1.6px solid var(--blue);color:var(--blue2);font-size:12px;font-weight:800;padding:3px 7px;border-radius:9px;white-space:nowrap;pointer-events:none;transition:transform .12s ease}#nhAppRoot .tslider .thumb.drag .tbub{transform:translateX(-50%) scale(1.22)}#nhAppRoot .tslider .thumb:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}#nhAppRoot .tlabels{position:relative;height:18px;margin:0 17px}#nhAppRoot .tlabels span{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}/* chạm chọn mục nào, mục đó hiện dấu check trắng */
 #nhAppRoot .bookdays button.on::after,#nhAppRoot .chip.sel::after{content:"";width:15px;height:15px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.5 5 5L19.5 7'/%3E%3C/svg%3E") center/contain no-repeat}#nhAppRoot .field.sm{min-height:44px;padding:10px 13px}#nhAppRoot label.lb.wrap{white-space:normal;line-height:1.45}/* nhãn địa chỉ ngắt đúng hai dòng: dòng trên Địa chỉ / ghi chú,
    dòng dưới mở ngoặc (nếu định vị sai có thể sửa lại cho đúng) */
 #nhAppRoot label.lb.addr-lb{align-items:flex-start;white-space:normal;line-height:1.4}#nhAppRoot label.lb.addr-lb svg{margin-top:1px}#nhAppRoot .addr-note{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:1px;white-space:nowrap}/* định vị xong địa chỉ tự dán vào ô này, chọn việc xong dòng việc tự
@@ -10066,6 +10066,55 @@ body.nh-app-open .nh-screen .drawer .sheet{max-height:min(560px,68dvh)}
 #nhAppRoot .promo .promo-media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to right,rgba(0,63,143,0) 42%,rgba(0,87,184,.45) 72%,rgba(0,87,184,.85) 90%,var(--blue) 100%)}#nhAppRoot .promo .promo-in{padding:15px 16px 16px 14px;position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;background:linear-gradient(105deg,var(--blue) 0%,var(--blue3) 100%);overflow:hidden}#nhAppRoot .promo .promo-in::before{content:"";position:absolute;right:-34px;top:-34px;width:140px;height:140px;border-radius:50%;border:22px solid rgba(255,255,255,.12);pointer-events:none}#nhAppRoot .promo .promo-in>*{position:relative;z-index:1}#nhAppRoot .promo small{font-size:clamp(13px,3.8cqw,14.5px);text-transform:uppercase;white-space:normal;overflow-wrap:anywhere}#nhAppRoot .promo b,#nhAppRoot .promo p{white-space:normal;text-wrap:balance;overflow-wrap:anywhere}#nhAppRoot .promo p{margin-top:3px;margin-bottom:10px}#nhAppRoot .promo p[hidden],#nhAppRoot .promo .promo-price[hidden]{display:none}/* ô trắng giá cước cố định: luôn một chỗ dưới cùng, rộng hết cột
    chữ, cao cố định, giá nhập vô nằm giữa ô, không đẩy khung lệch */
 #nhAppRoot .promo .promo-price{margin-top:auto;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:7px 12px;border-radius:11px;background:#fff;color:var(--blue2);font-size:clamp(16px,5cqw,21px);font-weight:800;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* trang chủ gọn lại (ý anh 30/12/2026): đầu trang xanh thấp xuống,
+   logo + tên đẩy sát lên trên, lưới 8 icon và thanh "Bạn cần gì
+   hỗ trợ?" nằm cao hơn, hình/thẻ ưu đãi nhỏ lại — để mở app là
+   thấy ngay mục "Gói được chọn nhiều" và thẻ gói đầu tiên, không
+   phải cuộn mới lộ. Chỉ nén trang chủ, các màn khác giữ nguyên. */
+#nhAppRoot [data-screen="home"] .head{padding-bottom:40px}
+#nhAppRoot [data-screen="home"] .logo img{height:28px}
+#nhAppRoot [data-screen="home"] .webbtn{height:32px;padding:0 11px;font-size:12.5px}
+#nhAppRoot [data-screen="home"] .bell{width:32px;height:32px}
+#nhAppRoot [data-screen="home"] .hello{margin-top:9px;font-size:12px;line-height:1.35}
+#nhAppRoot [data-screen="home"] .hello b{font-size:17px;margin-top:1px;line-height:1.3}
+#nhAppRoot [data-screen="home"] .hello span{font-size:12px}
+#nhAppRoot [data-screen="home"] .home-menu{margin-top:-30px;gap:10px}
+#nhAppRoot [data-screen="home"] .home-menu .card{padding:12px 10px 10px}
+#nhAppRoot [data-screen="home"] .grid8{gap:4px 2px}
+#nhAppRoot [data-screen="home"] .tile{min-height:56px;gap:4px;padding:4px 2px 3px}
+#nhAppRoot [data-screen="home"] .tile .ring{width:35px;height:35px;border-radius:11px}
+#nhAppRoot [data-screen="home"] .tile .ring svg{width:18px;height:18px}
+#nhAppRoot [data-screen="home"] .tile span{font-size:10px}
+#nhAppRoot [data-screen="home"] .need>button{min-height:48px;padding:8px 12px}
+#nhAppRoot [data-screen="home"] .need .ring{width:33px;height:33px;border-radius:11px}
+#nhAppRoot [data-screen="home"] .need b{font-size:14px}
+#nhAppRoot [data-screen="home"] .body{padding:12px 16px 24px;gap:12px}
+/* thẻ ưu đãi nhỏ lại: hình hẹp và thấp hơn, chữ + ô giá gọn theo */
+#nhAppRoot [data-screen="home"] .promo{grid-template-columns:88px minmax(0,1fr);border-radius:17px}
+#nhAppRoot [data-screen="home"] .promo .promo-media{min-height:112px}
+#nhAppRoot [data-screen="home"] .promo .promo-in{padding:10px 12px 11px 10px}
+#nhAppRoot [data-screen="home"] .promo small{font-size:11px;letter-spacing:.05em}
+#nhAppRoot [data-screen="home"] .promo b{font-size:15px;line-height:1.28;margin:2px 0}
+#nhAppRoot [data-screen="home"] .promo p{font-size:11.5px;line-height:1.45;margin-top:1px;margin-bottom:7px}
+#nhAppRoot [data-screen="home"] .promo .promo-price{min-height:36px;padding:5px 10px;font-size:clamp(15px,4.6cqw,19px)}
+#nhAppRoot [data-screen="home"] .sec{margin-bottom:8px}
+#nhAppRoot [data-screen="home"] .sec button{min-height:30px}
+/* khối xanh trên đầu nhỏ lại ở MỌI màn hình app (ý anh 30/12/2026):
+   trang chủ, gói dịch vụ, lịch hẹn, báo hỏng, liên hệ, tôi và các
+   màn dịch vụ — đầu xanh chỉ ôm vừa logo/tiêu đề, thẻ trắng chồng
+   lên sát hơn, phần nội dung phía dưới có thêm không gian */
+#nhAppRoot .head{padding-bottom:40px}
+#nhAppRoot .head-flat{padding-bottom:12px}
+#nhAppRoot .sheet{margin-top:-30px}
+#nhAppRoot .detail .sheet{margin-top:12px}
+#nhAppRoot .logo img{height:28px}
+#nhAppRoot .webbtn{height:32px}
+#nhAppRoot .bell{width:32px;height:32px}
+#nhAppRoot .back{width:32px;height:32px}
+#nhAppRoot .backrow h2{font-size:clamp(16.5px,4.6cqw,18px)}
+@media (max-width:700px){
+#nhAppRoot .head{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+}
 </style>
 <div id="nhAppRoot" role="dialog" aria-label="App Thanh Nhàn" aria-hidden="true">
 <div class="stage">
@@ -16820,15 +16869,90 @@ footer.foot-simple .foot-demo{order:4;white-space:nowrap!important}
 })();
 </script>
 <style>
-/* Điện thoại: đầu trang khóa trong khung — logo, tên và nút Giỏ
-   hàng nằm gọn một hàng, không bị cắt mép phải (30/12/2026) */
+/* Điện thoại: đầu trang web khóa trong khung — logo, tên và nút
+   Giỏ hàng nằm gọn một hàng, giỏ không bị bung/cắt mép phải.
+   Selector phải mạnh hơn các khối cũ (header .brand b, .cartbtn
+   padding !important) nên ghi rõ header + !important chỗ cần. */
 @media(max-width:560px){
- header .wrap{padding:0 12px}
- .brand{gap:7px;min-width:0}
- header .brand img{height:20px!important;width:auto;padding:2px 5px}
- .brand b{font-size:12.5px}
- .brand small{font-size:10px}
- .cartbtn{padding:6px 8px;font-size:12px;flex:0 0 auto}
+ header .wrap.hbar{padding:9px 12px 7px;gap:8px;flex-wrap:nowrap}
+ header .brand{flex:1 1 auto;min-width:0;gap:7px}
+ header .brand>span{min-width:0}
+ header .brand img{height:24px!important;width:auto;padding:2px 5px}
+ header .brand b{font-size:13px!important;line-height:1.2}
+ header .brand small{font-size:10px!important;line-height:1.2}
+ header .cartbtn{flex:0 0 auto;height:36px;min-height:36px;
+  padding:0 10px!important;font-size:12.5px;gap:4px;margin-left:auto}
+ header .cartbtn .iconset-inline{width:18px;height:18px;vertical-align:-4px;margin-right:2px}
+ header .cartbtn .iconset-inline svg{width:15px;height:15px}
+}
+/* Canh lại toàn app cho vừa (anh chốt 30/12/2026): đầu xanh lấy
+   màn Quản lý nội bộ làm chuẩn — vừa phải, không bự chiếm màn
+   hình, cũng không thu sát mí trên làm nội dung bị kéo lên rồi
+   trống một khoảng lớn ở dưới. Đầu xanh co giãn theo chiều cao
+   máy (dvh): máy cao thì thoáng hơn một chút, máy thấp tự nén
+   lại, thẻ trắng chồng lên theo cùng tỷ lệ nên mọi màn hình
+   (trang chủ, gói dịch vụ, lịch hẹn, báo hỏng, liên hệ, tôi,
+   các màn dịch vụ) đều vừa một chuẩn. */
+/* nút lọc trong app không bị kiểu chip của trang web kéo thành
+   cột cao: icon nằm ngang hàng với chữ, gọn một hàng */
+#nhAppRoot .chip{flex-direction:row;align-items:center}
+#nhAppRoot .fix-grid .chip{min-height:42px}
+#nhAppRoot .inbox-filters .chip{min-height:38px;justify-content:center}
+/* Gói dịch vụ: hàng icon lọc thu nhỏ hẳn — 8 mục xếp 4 cột 2
+   hàng, icon nhỏ trên chữ nhỏ dưới, dấu chọn nằm góc nút, cả
+   khung lọc chỉ còn khoảng một phần ba chiều cao trước đây để
+   danh sách gói hiện được nhiều gói ngay trên màn hình */
+#nhAppRoot [data-screen="goicuoc"] .sheet .card{padding:10px}
+#nhAppRoot #packFilter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:6px;justify-content:stretch}
+#nhAppRoot #packFilter .chip{flex-direction:column;justify-content:center;
+ gap:3px;min-height:46px;padding:6px 2px 5px;font-size:11px;line-height:1.2;
+ border-radius:12px;position:relative;min-width:0}
+#nhAppRoot #packFilter .chip svg{width:16px;height:16px;flex:none}
+#nhAppRoot #packFilter .chip.sel::after{position:absolute;top:4px;right:5px;
+ width:12px;height:12px}
+/* Nội bộ: khung nhập mã dàn đầy phần màn hình còn lại như hình
+   mẫu anh gửi, nội dung canh giữa khung, không bị thu lên trên
+   rồi trống dưới; nút số to vừa ngón tay, co giãn theo máy */
+#nhAppRoot .pinlock{grid-template-rows:minmax(min-content,1fr);
+ align-content:stretch;padding:16px 16px 20px}
+#nhAppRoot .pin-card{width:min(360px,100%);display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:10px;padding:24px 18px}
+#nhAppRoot .pin-pad{grid-template-columns:repeat(3,minmax(66px,78px));
+ gap:10px;margin-top:10px}
+#nhAppRoot .pin-pad button{height:clamp(52px,7dvh,62px)}
+/* Liên hệ: nội dung ít nên dàn đều theo chiều cao màn hình,
+   không dồn hết lên trên rồi trống một khoảng lớn ở dưới */
+#nhAppRoot [data-screen="lienhe"] .body{align-content:space-evenly;gap:14px}
+#nhAppRoot [data-screen="lienhe"] .bigcard{padding:clamp(18px,3.4dvh,28px) 18px}
+#nhAppRoot [data-screen="lienhe"] .bigcard .logoimg{height:46px}
+#nhAppRoot [data-screen="lienhe"] .rows button{min-height:clamp(54px,7.5dvh,66px)}
+@media(max-height:640px){
+ #nhAppRoot [data-screen="lienhe"] .body{align-content:start}
+}
+/* App trên điện thoại thật: đầu xanh vừa như màn nội bộ, co
+   giãn theo chiều cao máy; logo/tiêu đề có khoảng thở phía
+   trên, thẻ trắng chồng lên sát vừa đủ, vùng nội dung dưới
+   vẫn rộng để thấy ưu đãi + gói được chọn nhiều (bản demo máy
+   tính giữ nguyên khung máy). */
+@media(max-width:700px){
+ #nhAppRoot .head{padding:calc(clamp(11px,2.7dvh,23px) + env(safe-area-inset-top,0px)) 16px clamp(27px,4.8dvh,42px);
+  border-radius:0 0 22px 22px}
+ #nhAppRoot .head-flat{padding-bottom:clamp(14px,2.4dvh,21px)}
+ #nhAppRoot [data-screen="noibo"] .head{padding-bottom:clamp(34px,6dvh,52px)}
+ #nhAppRoot .toprow{min-height:32px}
+ #nhAppRoot .logo img{height:clamp(26px,3.8dvh,30px)}
+ #nhAppRoot .webbtn{height:32px;padding:0 11px;font-size:12.5px;border-radius:10px}
+ #nhAppRoot .bell,#nhAppRoot .back{width:32px;height:32px;border-radius:10px}
+ #nhAppRoot .hello{margin-top:clamp(8px,1.4dvh,12px);font-size:12px;line-height:1.3}
+ #nhAppRoot .hello b{font-size:17px;line-height:1.25;margin-top:0}
+ #nhAppRoot .hello span{font-size:12px;line-height:1.3}
+ #nhAppRoot .backrow h2{font-size:17.5px}
+ #nhAppRoot .home-menu,#nhAppRoot .sheet{margin-top:calc(-1 * clamp(19px,3.4dvh,29px))}
+ #nhAppRoot .detail .sheet{margin-top:14px}
+ #nhAppRoot .home-menu{gap:12px}
+ #nhAppRoot .card{padding:14px 12px}
+ #nhAppRoot #packFilter .chip{min-height:clamp(40px,5.8dvh,48px)}
 }
 </style>
 </body>
