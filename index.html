@@ -16974,6 +16974,61 @@ footer.foot-simple .foot-demo{order:4;white-space:nowrap!important}
 @media(max-height:640px){
  #nhAppRoot [data-screen="lienhe"] .body{align-content:start}
 }
+/* Web trên điện thoại hết khoảng trống lớn (ý người dùng
+   30/12/2026): trước đây kéo xuống giữa trang là hàng mục dưới
+   hero bị ẩn nhưng vẫn giữ nguyên chiều cao hai hàng nút, nên
+   giữa khung giới thiệu và mục Gói cước Internet VNPT hở một
+   vùng trống rất lớn. Nay hàng mục hiện luôn trong dòng trang,
+   kéo qua là trôi đi tự nhiên, không còn lỗ trống và trang
+   không bị nhảy; đệm trên/dưới mỗi mục trên điện thoại cũng
+   thu gọn lại cho các mục sát nhau, thấy được nhiều nội dung
+   hơn trên một màn hình. Máy tính, app và nội bộ giữ nguyên. */
+@media(max-width:760px){
+ body.ph-mid .tabs{visibility:visible}
+ .tabs .tabs-in{padding:6px 10px}
+ body:not(.view-internal) main>section{
+  padding-top:14px!important;padding-bottom:14px!important}
+}
+/* App trên điện thoại thật: đầu xanh ít hẳn, logo/tiêu đề nằm
+   sát mí trên ở MỌI màn hình (trang chủ, Gói dịch vụ, Lịch hẹn,
+   Báo hỏng, Liên hệ, Tôi, các màn dịch vụ) để phần dưới lòi
+   thêm ưu đãi và gói (ý người dùng 30/12/2026). Trước đây đệm
+   trên cộng vùng an toàn của máy làm hở một khoảng xanh trống
+   lớn phía trên logo/tiêu đề; nay chỉ chừa một mép nhỏ, đầu
+   xanh ôm vừa logo + tên/số điện thoại hoặc tiêu đề, thẻ trắng
+   chồng lên sát, thẻ 8 icon và thanh hỗ trợ cũng gọn lại.
+   Khung máy demo trên máy tính giữ nguyên. */
+@media(max-width:700px){
+ #nhAppRoot .head{padding:calc(6px + min(env(safe-area-inset-top,0px),8px)) 16px 26px;
+  border-radius:0 0 18px 18px}
+ #nhAppRoot .head-flat{padding-bottom:10px}
+ #nhAppRoot [data-screen="noibo"] .head{padding-bottom:30px}
+ #nhAppRoot .toprow{min-height:30px}
+ #nhAppRoot .logo img{height:25px}
+ #nhAppRoot .webbtn{height:30px}
+ #nhAppRoot .bell,#nhAppRoot .back{width:30px;height:30px}
+ #nhAppRoot .hello{margin-top:6px;font-size:11.5px;line-height:1.25}
+ #nhAppRoot .hello b{font-size:16.5px;line-height:1.2}
+ #nhAppRoot .hello span{font-size:11.5px}
+ #nhAppRoot .backrow h2{font-size:17px}
+ #nhAppRoot .home-menu,#nhAppRoot .sheet{margin-top:-20px}
+ #nhAppRoot .detail .sheet{margin-top:10px}
+ #nhAppRoot .home-menu{gap:10px}
+ #nhAppRoot .home-menu .card{padding:10px 8px}
+ #nhAppRoot .grid8{gap:4px 2px}
+ #nhAppRoot .tile{min-height:60px;padding:5px 2px 4px;gap:4px}
+ #nhAppRoot .tile .ring{width:38px;height:38px;border-radius:11px}
+ #nhAppRoot .need>button{min-height:50px;padding:9px 12px}
+ #nhAppRoot .need .ring{width:34px;height:34px}
+ #nhAppRoot .body{padding-top:12px;gap:12px}
+}
+/* Hàng lọc Gói dịch vụ: mọi ô cao bằng nhau, icon và chữ nằm
+   gọn giữa ô, không còn ô cao ô thấp hay icon dính mép trên
+   để trống phía dưới (ý người dùng 30/12/2026) */
+#nhAppRoot #packFilter{gap:6px}
+#nhAppRoot #packFilter .chip{height:48px;min-height:48px;
+ padding:4px 2px;gap:2px;align-items:center;justify-content:center}
+#nhAppRoot #packFilter .chip svg{width:15px;height:15px}
 /* App trên điện thoại thật: đầu xanh vừa như màn nội bộ, co
    giãn theo chiều cao máy; logo/tiêu đề có khoảng thở phía
    trên, thẻ trắng chồng lên sát vừa đủ, vùng nội dung dưới
