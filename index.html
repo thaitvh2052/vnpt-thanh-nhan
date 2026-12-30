@@ -4027,6 +4027,14 @@ document.addEventListener('error',function(e){
   </div>
   </form>
   <div class="own-status" id="accountExpiryMessage" role="status" aria-live="polite"></div>
+  <form id="changePinForm" novalidate style="margin-top:18px">
+   <div class="formgrid">
+    <div class="field"><label for="newPinCode">Đổi mã nội bộ (6 số mới)</label>
+     <input id="newPinCode" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Nhập 6 số mới, một lần"></div>
+   </div>
+   <div class="btnrow"><button class="btn solid" type="submit">Đổi mã nội bộ</button></div>
+   <div class="own-status" id="changePinMessage" role="status" aria-live="polite"></div>
+  </form>
  </div>
    <div class="internal-foot-row"><span class="internal-foot-drive js-drive-label">Chưa kết nối Drive</span></div>
  </div>
@@ -4035,12 +4043,12 @@ document.addEventListener('error',function(e){
 <footer class="foot-simple"><div class="wrap foot-row">
  <span class="foot-copy">© Sửa chữa lắp đặt VNPT Châu Thành</span>
  <nav class="foot-links" aria-label="Liên hệ và hướng dẫn">
-  <a href="https://zalo.me/0916376737" target="_blank" rel="noopener" aria-label="Nhắn Zalo 0916 376 737"><span class="fic zalo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0068ff" d="M12 2.5c5.2 0 9.5 3.8 9.5 8.5s-4.3 8.5-9.5 8.5c-.8 0-1.6-.1-2.3-.3L5 21.5l1.1-3.6C3.9 16.3 2.5 13.8 2.5 11 2.5 6.3 6.8 2.5 12 2.5Z"/><path fill="#fff" d="M8.1 7.2h7.8v1.7l-4.7 5h4.7v1.7H8.1v-1.7l4.7-5H8.1V7.2Z"/></svg></span><span>Zalo<span class="foot-zalo-num"> 0916 376 737</span></span></a>
+  <a href="https://zalo.me/0916376737" target="_blank" rel="noopener" aria-label="Tư vấn — nhắn Zalo 0916 376 737"><span class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v4a2 2 0 0 0 2 2h1v-8H6a2 2 0 0 0-2 2Z"/><path d="M20 13v4a2 2 0 0 1-2 2h-1v-8h1a2 2 0 0 1 2 2Z"/><path d="M17 19v1a3 3 0 0 1-3 3h-3"/></svg></span><span>Tư vấn</span></a>
   <a href="https://www.google.com/maps/search/?api=1&amp;query=9.870496%2C106.348852" target="_blank" rel="noopener" aria-label="Mở bản đồ chỉ về cơ quan"><span class="fic pin-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6" fill="currentColor" stroke="none"/></svg></span>Cơ quan</a>
   <button type="button" id="guideOpenShop" aria-haspopup="dialog"><span class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Hướng dẫn</button>
  </nav>
- <button type="button" class="foot-login" id="adminOpen" aria-label="Đăng nhập hoặc vào trang nội bộ">🔒 <span id="internalLoginLabel">Nội bộ</span></button>
- <span class="foot-demo">Web demo giới thiệu</span>
+ <div class="foot-bottom"><button type="button" class="foot-login" id="adminOpen" aria-label="Đăng nhập hoặc vào trang nội bộ">🔒 <span id="internalLoginLabel">Nội bộ</span></button>
+ <span class="foot-demo">Web demo giới thiệu</span></div>
 </div></footer>
 
 <div class="float">
@@ -4071,18 +4079,17 @@ document.addEventListener('error',function(e){
  <div class="scrim" data-close-admin></div>
  <div class="card login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
-   <h3 id="loginTitle">🔐 Đăng nhập nội bộ</h3>
+   <h3 id="loginTitle">🔐 Nhập mã nội bộ</h3>
    <button class="x" data-close-admin aria-label="Đóng đăng nhập nội bộ">✕</button>
   </div>
   <div class="staff-gate" id="staffGate">
    <div class="staff-gate-head">
     <span class="staff-gate-icon" aria-hidden="true">🔒</span>
-    <div><h4>👤 Dành cho tư vấn viên VNPT</h4>
-    <p id="staffGateHint" hidden></p></div>
+    <p id="staffGateHint" hidden></p>
    </div>
    <form id="staffGateForm" novalidate>
-    <div class="field"><label for="staffGateCode">6 số bí mật</label>
-     <span class="pw-wrap"><input class="staff-gate-code" id="staffGateCode" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Nhập 6 số bí mật" aria-describedby="staffGateError">
+    <div class="field"><label for="staffGateCode">Mã nội bộ</label>
+     <span class="pw-wrap"><input class="staff-gate-code" id="staffGateCode" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="6 số" aria-describedby="staffGateError">
      <button class="pw-toggle" type="button" data-pw-toggle="staffGateCode" aria-label="Hiển thị mã bí mật 6 số" aria-pressed="false">👁</button></span></div>
     <div class="login-error" id="staffGateError" role="alert"></div>
     <button class="ph-gate-submit" type="submit">Vào nội bộ</button>
@@ -4170,7 +4177,7 @@ document.addEventListener('error',function(e){
     <ol><li>Bấm mục để xem câu hỏi thường gặp.</li><li>Chưa rõ, nhắn Zalo kỹ thuật.</li></ol>
     <button class="guide-go" type="button" data-guide-go="hoi-dap" data-guide-view="shop">Mở mục này →</button></section>
    <section class="guide-sec" data-guide-scope="internal" id="guide-login"><h4>🔐 Đăng nhập nội bộ</h4>
-    <ol><li>Cuối trang ngoài, bấm Đăng nhập nội bộ.</li><li>Nhập 6 số bí mật.</li><li>Nhập số di động và password.</li></ol>
+    <ol><li>Cuối trang ngoài, bấm Nội bộ.</li><li>Nhập mã nội bộ.</li></ol>
     <button class="guide-go" type="button" data-guide-go="dashTitle" data-guide-view="internal">Mở mục này →</button></section>
    <section class="guide-sec" data-guide-scope="internal" id="guide-dash"><h4>📊 Tổng quan</h4>
     <ol><li>Xem thuê bao đăng ký, yêu cầu khách, chỉ tiêu KPI đã đạt / còn phải đạt.</li><li>Xuất thuê bao, xóa lịch sử tại đây.</li></ol>
@@ -5373,6 +5380,8 @@ var internalLoggedIn=false,internalRole=null;
 var adminAccount=null,staffAccount=null,gateKeys=[{salt:"ZnHVGw3mDyzDonYXAvVRqw==",hash:"09hmVPwHR0Gc9lcgfTKYpTKoLP7h7osBcq7zdl/uygc="},{salt:"LK3Xe+liYySDVHap603PCQ==",hash:"+FjHjJyxN4Dwb8IWTk1SUBJzGVDeQjMRpP7OckGRrPM="}];
 var sitesAdmin=[],siteEditing="",siteCodeShown={};
 var codeAttempts={staffGate:0,loginPassword:0};
+/* Chủ trang đổi mã trong nội bộ thì mã mới nhất thay mã mặc định */
+var changedPin=null;
 var orders=[],requests=[],kpiRows=[];
 var ownEditing="",wifiEditing="",comboEditing="",pkEditing="";
 var wifiFormImg="",wifiExcelImg="",comboFormImg="";
@@ -5973,7 +5982,7 @@ function applySavedCatalog(d){
    Drive đã bỏ hẳn (ý người dùng 29/12/2026). */
 var DRIVE_FILE_NAME="sao-luu-noi-bo-thanh-nhan-vnpt.json";
 function backupObject(){
-  return {sims:sims,wifiPacks:wifiPacks,comboGroups:comboGroups,simsSeeded:simsSeeded,wifiSeeded:wifiSeeded,comboSeeded:comboSeeded,pkSeeded:pkSeeded,orders:orders,requests:requests,kpiRows:kpiRows,adminAccount:adminAccount,staffAccount:staffAccount,sitesAdmin:sitesAdmin,promoOffer:(window.promoOffer||null)};
+  return {sims:sims,wifiPacks:wifiPacks,comboGroups:comboGroups,simsSeeded:simsSeeded,wifiSeeded:wifiSeeded,comboSeeded:comboSeeded,pkSeeded:pkSeeded,orders:orders,requests:requests,kpiRows:kpiRows,adminAccount:adminAccount,staffAccount:staffAccount,sitesAdmin:sitesAdmin,ownerPin:changedPin,promoOffer:(window.promoOffer||null)};
 }
 function exportInternalBackup(){
   download(DRIVE_FILE_NAME,JSON.stringify(backupObject(),null,1),"application/json");
@@ -5986,6 +5995,7 @@ function applyBackupData(d){
   if(Array.isArray(d.kpiRows))kpiRows=d.kpiRows;
   adminAccount=d.adminAccount||adminAccount;staffAccount=d.staffAccount||staffAccount;
   if(Array.isArray(d.sitesAdmin))sitesAdmin=d.sitesAdmin;
+  if(d.ownerPin&&/^\d{6}$/.test(String(d.ownerPin)))changedPin=String(d.ownerPin);
   if(d.promoOffer&&d.promoOffer.name&&typeof window.applyPromoOfferWeb==="function")window.applyPromoOfferWeb(d.promoOffer);
   simFilter="Tất cả";renderFilters();renderSims();renderWifi();renderCombo();
   renderOwnList();renderWifiList();renderComboLists();renderDashboard();renderKpi();renderAccount();
@@ -6822,6 +6832,7 @@ function hidePasswords(){
 }
 function b64Bytes(b){var bin=atob(b),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a}
 async function gateCorrect(code){
+  if(changedPin)return code===changedPin;
   if(!window.crypto||!crypto.subtle)return false;
   var enc=new TextEncoder();
   var key=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveBits"]);
@@ -10617,8 +10628,8 @@ body.nh-app-open .nh-screen .drawer .sheet{max-height:min(560px,68dvh)}
           <div class="pinlock" id="inboxLock">
             <div class="pin-card" id="pinCard">
               <span class="ring"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="15.7" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-              <h3 id="pinTitle">Tạo mã nội bộ</h3>
-              <p id="pinMsg">Lần đầu chủ trang tạo mã bí mật 6 số, nhập hai lần để xác nhận. Lần sau chỉ nhập một lần.</p>
+              <h3 id="pinTitle">Nhập mã nội bộ</h3>
+              <p id="pinMsg"></p>
               <div class="pin-dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="pin-pad" id="pinPad">
                 <button type="button" data-pin-key="1">1</button><button type="button" data-pin-key="2">2</button><button type="button" data-pin-key="3">3</button>
@@ -10648,6 +10659,7 @@ body.nh-app-open .nh-screen .drawer .sheet{max-height:min(560px,68dvh)}
             </div>
             <div class="inbox-list" id="inboxList"></div>
 
+            <button class="ghost inbox-refresh" type="button" id="changePinBtn"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="15.7" r="1.3" fill="currentColor" stroke="none"/></svg>Đổi mã nội bộ</button>
             <button class="ghost inbox-refresh" type="button" id="driveRefresh"><svg class="ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>Tải dữ liệu mới</button>
             <div class="card kpi-card">
               <div class="btitle"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>KPI · Doanh số bán hàng</div>
@@ -11807,13 +11819,6 @@ function pushDrive(it, action){
     driveStatus('Chưa gửi được lên Drive, kiểm tra mạng rồi bấm Gửi dữ liệu lên Drive nhé.', 'err');
   });
 }
-function pushPinToDrive(){
-  if (!driveCfg || !ownerPin) return;
-  fetch(driveCfg.url, {method:'POST', mode:'no-cors',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({key:driveCfg.key, action:'setPin', pin:ownerPin})
-  }).catch(function(){});
-}
 /* gói cước ưu đãi tháng này: chủ trang up ở nội bộ TRANG WEB
    (tên hiển thị, tên gói, nội dung, giá tiền, hình), app không
    cập nhật nữa, chỉ hiển thị ở khung Ưu đãi tháng này trang chủ
@@ -11876,15 +11881,8 @@ function loadDrive(done){
       if (done) done(false);
       return;
     }
-    /* mã nội bộ lưu trên Drive: chưa có mã ở máy này thì lấy mã
-       trên Drive về dùng (lần sau nhập một lần); đã tạo mã ở đây
-       mà Drive chưa có hoặc khác mã thì gửi mã ở đây lên lưu */
-    if (data.pin && /^\d{6}$/.test(String(data.pin))) {
-      if (!ownerPin) ownerPin = String(data.pin);
-      else if (ownerPin !== String(data.pin)) pushPinToDrive();
-    } else if (ownerPin) {
-      pushPinToDrive();
-    }
+    if (data.pin && /^\d{6}$/.test(String(data.pin)))
+      window.changedPin = String(data.pin);
     if (data.promo && data.promo.name) applyPromo(data.promo);
     var fromDrive = data.items || [];
     var driveIds = {}, knownIds = {};
@@ -11923,12 +11921,11 @@ document.getElementById('driveRefresh').addEventListener('click', function(){
 applyPromo(promoOffer);
 renderInbox();
 
-/* khóa mã mục Tôi: lần đầu chủ trang tạo mã bí mật 6 số nhập hai
-   lần để xác nhận, mã được lưu về Google Drive (kết nối Drive ở
-   trang web xong là mã tự gửi lên, hoặc tạo mã sau khi đã kết nối
-   thì gửi ngay); các lần sau chỉ nhập mã một lần, kể cả khi mã lấy
-   về từ Drive. Nút khóa trên đầu mục bấm là khóa lại ngay */
-var ownerPin = null, pinEntry = '', pinFirst = '';
+/* khóa mã mục Tôi: không tạo mã nữa, nhập mã bí mật 6 số mặc
+   định của chủ trang (một trong hai mã ấn định, cùng cửa nội bộ
+   trang web), gõ đúng 6 số là vào luôn. Nút khóa trên đầu mục
+   bấm là khóa lại ngay */
+var pinEntry = '', pinMode = 'enter', pinAttempts = 0;
 function paintPin(){
   document.querySelectorAll('#pinDots i').forEach(function(d, i){
     d.classList.toggle('on', i < pinEntry.length);
@@ -11941,18 +11938,18 @@ function pinSay(title, msg, err){
   m.classList.toggle('err', !!err);
 }
 function unlockInbox(){
-  pinEntry = ''; pinFirst = ''; paintPin();
+  pinEntry = ''; paintPin();
   document.getElementById('inboxLock').hidden = true;
   document.getElementById('inboxMain').hidden = false;
   document.getElementById('inboxLockBtn').hidden = false;
 }
 function lockInbox(){
-  pinEntry = ''; pinFirst = ''; paintPin();
+  pinMode = 'enter';
+  pinEntry = ''; paintPin();
   document.getElementById('inboxLock').hidden = false;
   document.getElementById('inboxMain').hidden = true;
   document.getElementById('inboxLockBtn').hidden = true;
-  pinSay('Nhập mã nội bộ',
-    'Nhập mã bí mật 6 số của chủ trang một lần để coi thông tin khách hàng gửi.');
+  pinSay('Nhập mã nội bộ', '');
 }
 function pinWrong(msg){
   var card = document.getElementById('pinCard');
@@ -11963,36 +11960,47 @@ function pinWrong(msg){
 }
 document.getElementById('pinPad').addEventListener('click', function(e){
   var b = e.target.closest('[data-pin-key]'); if (!b) return;
+  if (pinMode === 'enter' && pinAttempts >= 10) {
+    pinWrong('Đã khóa nội bộ do nhập sai mã đủ 10 lần.'); return;
+  }
   var k = b.getAttribute('data-pin-key');
   if (k === 'del') { pinEntry = pinEntry.slice(0, -1); paintPin(); return; }
   if (pinEntry.length >= 6) return;
   pinEntry += k; paintPin();
   if (pinEntry.length < 6) return;
-  setTimeout(function(){
-    if (!ownerPin && !pinFirst) {
-      pinFirst = pinEntry; pinEntry = ''; paintPin();
-      pinSay('Nhập lại mã nội bộ',
-        'Nhập lại đúng 6 số vừa tạo để xác nhận mã của chủ trang.');
-    } else if (!ownerPin) {
-      if (pinEntry === pinFirst) {
-        ownerPin = pinEntry;
-        pushPinToDrive();
-        unlockInbox();
-        toast(driveCfg ? 'Đã tạo mã và lưu mã về Google Drive'
-                       : 'Đã tạo mã nội bộ');
-      } else {
-        pinFirst = '';
-        pinSay('Tạo mã nội bộ',
-          'Hai lần nhập chưa giống nhau, chủ trang tạo lại mã 6 số giúp em nhé.', true);
-        pinWrong('Hai lần nhập chưa giống nhau, chủ trang tạo lại mã 6 số giúp em nhé.');
+  setTimeout(async function(){
+    if (pinMode === 'change') {
+      window.changedPin = pinEntry;
+      pinMode = 'enter'; pinAttempts = 0;
+      if (readDriveCfg()) {
+        fetch(driveCfg.url, {method:'POST', mode:'no-cors',
+          headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:JSON.stringify({key:driveCfg.key, action:'setPin',
+            pin:window.changedPin})}).catch(function(){});
       }
-    } else if (pinEntry === ownerPin) {
+      unlockInbox();
+      toast('Đã đổi mã nội bộ — lần sau nhập mã mới này');
+      return;
+    }
+    if (typeof gateCorrect === 'function' && await gateCorrect(pinEntry)) {
+      pinAttempts = 0;
       unlockInbox();
       toast('Đã vào quản lý nội bộ');
     } else {
-      pinWrong('Mã chưa đúng, nhập lại giúp em nhé.');
+      pinAttempts++;
+      pinWrong(pinAttempts >= 10
+        ? 'Đã khóa nội bộ do nhập sai mã đủ 10 lần.'
+        : 'Mã chưa đúng. Còn ' + (10 - pinAttempts) +
+          ' lần nhập nữa; sai đủ 10 lần sẽ khóa nội bộ.');
     }
   }, 140);
+});
+document.getElementById('changePinBtn').addEventListener('click', function(){
+  pinMode = 'change'; pinEntry = ''; paintPin();
+  document.getElementById('inboxLock').hidden = false;
+  document.getElementById('inboxMain').hidden = true;
+  document.getElementById('inboxLockBtn').hidden = true;
+  pinSay('Đổi mã nội bộ', '');
 });
 document.getElementById('inboxLockBtn').addEventListener('click', lockInbox);
 document.getElementById('clearDone').addEventListener('click', function(){
@@ -17353,5 +17361,571 @@ footer.foot-simple .foot-demo{order:4;justify-self:start;
 .drawer#cartDrawer .sheet-f .btn{height:auto;min-height:44px;min-width:0;overflow:hidden;padding:8px 10px!important}
 .drawer#cartDrawer .sheet-f .btn span{min-width:0;overflow-wrap:break-word}
 </style>
+<style id="sua-dot-20261230-chieu">
+/* ===== Sửa đợt chiều 30/12/2026 (ý người dùng) =====
+   1) Chân trang: ba nút Tư vấn · Cơ quan · Hướng dẫn canh
+      đúng giữa khung (bỏ đệm chừa 46px bên phải kéo lệch
+      trái), nút Zalo cũ đổi thành Tư vấn.
+   2) Số giỏ hàng: chỉ con số mảnh, không nền, nằm trong
+      nút nên hiện trọn, không bị cắt mép.
+   3) Khối 6 ô dịch vụ trên Web: ô giữ nguyên, icon và chữ
+      nhỏ lại cho hết cấn chữ.
+   4) Thẻ App Thanh Nhàn kéo đi đâu cũng được (script dưới),
+      mặc nhiên vẫn nằm cạnh phải như cũ.
+   5) Nút lên/xuống gắn lại sự kiện (script dưới).
+   6) Nội bộ: nút + icon nhỏ lại, thẻ Tổng quan nhỏ và đều
+      hàng, các khối kho/yêu cầu/thuê bao chữ nhỏ gọn trong
+      khung điện thoại.
+   7) Hướng dẫn khóa trong khung, không kéo ngang.
+   8) Xem bản đồ bung toàn màn hình trong trang, có nút
+      Trở về web (script dưới). */
+
+/* --- 1) Chân trang canh giữa --- */
+footer.foot-simple .foot-row{padding:0 12px!important}
+footer.foot-simple .foot-links{justify-content:center!important;
+ margin-left:auto!important;margin-right:auto!important}
+@media(max-width:760px){
+ footer.foot-simple .foot-row{width:100%;max-width:100%;
+  padding:0 10px!important;justify-content:center}
+ footer.foot-simple .foot-copy{justify-self:center;
+  text-align:center;width:100%}
+ footer.foot-simple .foot-links{justify-self:center;
+  width:min(100%,400px);min-width:0;margin:0 auto!important}
+ footer.foot-simple .foot-links a,
+ footer.foot-simple .foot-links button{flex:1 1 0;min-width:0}
+}
+
+/* --- 2) Số giỏ hàng: chỉ số mảnh, không nền --- */
+.cartbtn{overflow:visible!important}
+.cartbtn i,.cart-badge{
+ position:static!important;transform:translateY(-5px);
+ background:transparent!important;border:0!important;
+ box-shadow:none!important;color:var(--blue)!important;
+ font-style:normal;font-weight:600!important;
+ font-size:12px!important;line-height:1;
+ min-width:0!important;width:auto;height:auto!important;
+ padding:0!important;margin-left:1px;display:inline-block}
+.ph-cart .cart-badge,.search-cart .cart-badge{
+ position:absolute!important;transform:none;top:2px;right:4px}
+
+/* --- 3) Sáu ô dịch vụ Web: icon + chữ nhỏ lại, ô giữ nguyên --- */
+.tabs .tab{font-size:12.5px;gap:5px;min-width:0}
+.tabs .tab .tic.iconset{width:31px;height:31px;border-radius:9px;
+ flex:0 0 auto;margin:0}
+.tabs .tab .tic.iconset svg{width:20px;height:20px}
+.tabs .tab>span:last-child{min-width:0;white-space:nowrap}
+@media(max-width:760px){
+ /* chừa đều hai bên cho cụm nút nổi cạnh phải: lưới 6 ô
+    nằm giữa, ô Hỗ trợ không bị thẻ App che, chữ hết cấn */
+ .tabs .tabs-in{display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;padding:8px 40px}
+ .tabs .tab{flex:none;height:64px!important;min-height:64px!important;
+  padding:6px 3px;font-size:11px;gap:3px;overflow:hidden}
+ .tabs .tab .tic.iconset{width:25px;height:25px;border-radius:8px}
+ .tabs .tab .tic.iconset svg{width:16px;height:16px}
+}
+@media(max-width:380px){
+ .tabs .tabs-in{padding:8px 38px;gap:5px}
+ .tabs .tab{font-size:10.5px;gap:2px;padding:6px 2px}
+ .tabs .tab .tic.iconset{width:23px;height:23px}
+ .tabs .tab .tic.iconset svg{width:15px;height:15px}
+}
+
+/* --- 4) Thẻ App Thanh Nhàn kéo được --- */
+.nh-app-fab{touch-action:none;cursor:grab;
+ -webkit-user-select:none;user-select:none}
+.nh-side.dragging .nh-app-fab{cursor:grabbing}
+.nh-side.moved .nh-app-fab{border-radius:12px}
+.nh-side.moved .scrollnav{border-radius:10px!important}
+.nh-side .scrollnav button{pointer-events:auto;cursor:pointer}
+
+/* --- 6) Nội bộ: nút/icon nhỏ, thẻ đều hàng, chữ gọn --- */
+.internal-view{overflow-x:clip}
+.internal-view .dash-stats{grid-auto-rows:1fr;align-items:stretch}
+.internal-view .dash-stat{display:flex;flex-direction:column;
+ gap:2px;min-width:0}
+.internal-view .dash-stat span{display:flex;align-items:flex-start;
+ gap:5px;line-height:1.35}
+.internal-view .dash-stat span .bico{flex:0 0 auto;margin-top:1px}
+.internal-view .dash-stat span .bico svg{width:14px;height:14px}
+.internal-view .dash-stat small{margin-top:auto;line-height:1.4}
+@media(max-width:760px){
+ .internal-view{font-size:13px}
+ .internal-view .internal-title b{font-size:18px;line-height:1.25}
+ .internal-top-actions{gap:5px!important}
+ .internal-top-btn{min-height:36px!important;padding:5px 4px!important;
+  font-size:12px!important;line-height:1.25;border-radius:8px}
+ .internal-title>span{display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .internal-title a{flex-direction:column;gap:2px;
+  height:56px;min-height:56px;padding:5px 2px;
+  font-size:11.5px!important;line-height:1.2;min-width:0}
+ .internal-title a .tic.iconset{width:23px;height:23px;
+  border-radius:7px;margin:0}
+ .internal-title a .tic.iconset svg{width:15px;height:15px}
+ .internal-view .internal-sec-title{font-size:16.5px;
+  margin:20px 0 8px;gap:7px}
+ .internal-view .iconset-inline{width:24px;height:24px;
+  border-radius:7px;vertical-align:-6px;margin-right:2px}
+ .internal-view .iconset-inline svg{width:16px;height:16px}
+ .internal-view .own-panel{padding:12px;border-radius:14px}
+ .internal-view .own-panel h3{font-size:15.5px}
+ .internal-view .own-panel h4,.internal-view .dash-card h4{
+  font-size:13.5px;line-height:1.35}
+ .internal-view .own-panel p,.internal-view .dash-card p{
+  font-size:12.5px;line-height:1.5}
+ .internal-view .btn{min-height:38px;padding:7px 13px;font-size:13px}
+ .internal-view .dash-actions{gap:6px;justify-content:flex-start}
+ .internal-view .dash-actions .btn.sm{min-height:34px;
+  padding:6px 10px;font-size:12px}
+ .internal-view .dash-nav{gap:6px;margin:10px 0}
+ .internal-view .dash-nav a{min-height:32px;padding:6px 10px;
+  font-size:12px;border-radius:8px}
+ .internal-view .dash-stats{grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px}
+ .internal-view .dash-stat{padding:10px 11px;border-radius:12px}
+ .internal-view .dash-stat span{font-size:11.5px;min-height:31px}
+ .internal-view .dash-stat b{font-size:20px;line-height:1.2}
+ .internal-view .dash-stat small{font-size:11px}
+ .internal-view .dash-card{padding:11px;border-radius:12px}
+ .internal-view .dash-order{padding:7px 2px;gap:7px;min-width:0}
+ .internal-view .do-name{font-size:12.5px;line-height:1.35}
+ .internal-view .do-sub,.internal-view .do-time{font-size:11px}
+ .internal-view .do-price{font-size:12.5px}
+ .internal-view .do-type{font-size:10.5px;padding:3px 7px}
+ .internal-view .req-head{flex-wrap:wrap;gap:6px}
+ .internal-view .req-btn{font-size:12px;padding:6px 10px;min-height:34px}
+ .internal-view .mgmt-list{gap:7px;margin-top:12px}
+ .internal-view .mgmt-row{padding:8px 10px;gap:7px;border-radius:11px}
+ .internal-view .mgmt-row .tx{flex:1 1 130px;min-width:0}
+ .internal-view .mgmt-row b{font-size:12.5px;line-height:1.35}
+ .internal-view .mgmt-row small{font-size:11px;line-height:1.35}
+ .internal-view .mgmt-row .pr{font-size:12.5px}
+ .internal-view .mgmt-row .stk{font-size:11px}
+ .internal-view .mini{font-size:11.5px;padding:4px 8px;min-height:30px}
+ .internal-view .formgrid{gap:0 10px}
+ .internal-view .field{margin-top:9px}
+ .internal-view .field label{font-size:12px;margin-bottom:4px}
+ .internal-view .field input,.internal-view .field select,
+ .internal-view .field textarea{padding:8px 10px;border-radius:10px;
+  min-height:40px;max-width:100%}
+ .internal-view .presets{gap:6px}
+ .internal-view .presets button{font-size:12px;padding:6px 10px;
+  min-height:34px}
+ .internal-view .xnt-card{padding:10px}
+ .internal-view .xnt-table{font-size:11.5px}
+ .internal-view .xnt-table th,.internal-view .xnt-table td{
+  padding:5px 6px}
+ .internal-view .chart-days,.internal-view .kpi-legend{
+  font-size:11.5px;flex-wrap:wrap;gap:6px}
+ .internal-view .ph-ih-card{padding:10px}
+ .internal-view .ph-ih-card span{font-size:11.5px}
+ .internal-view .ph-ih-card b{font-size:18px}
+ .internal-view .ph-ih-card small{font-size:11px}
+ .internal-view .drive-auto-status{font-size:12px;padding:10px}
+ .internal-view .drive-auto-btn{font-size:12px;min-height:34px;
+  padding:6px 10px}
+ .internal-view table{max-width:100%}
+}
+@media(min-width:761px){
+ .internal-view .dash-stat{padding:13px}
+ .internal-view .dash-stat b{font-size:24px}
+ .internal-view .dash-stat span{min-height:36px;font-size:12.5px}
+ .internal-view .dash-stat small{font-size:12px}
+ .internal-top-btn{font-size:12.5px}
+ .internal-title a .tic.iconset{width:24px;height:24px}
+ .internal-title a .tic.iconset svg{width:16px;height:16px}
+}
+
+/* --- 7) Hướng dẫn khóa trong khung, không kéo ngang --- */
+#guideModal{padding:10px}
+#guideModal .guide-card{width:min(560px,100%);
+ max-width:calc(100vw - 20px);box-sizing:border-box;overflow:hidden}
+.guide-nav,.guide-groups,.guide-grid{max-width:100%;min-width:0}
+.guide-grid button{min-width:0;overflow:hidden}
+.guide-body{overflow-y:auto;overflow-x:hidden;max-width:100%;
+ box-sizing:border-box;scrollbar-gutter:auto}
+.guide-body *{max-width:100%;box-sizing:border-box}
+.guide-sec{min-width:0}
+.guide-sec-body{padding-left:10px;padding-right:4px}
+.guide-sec ol,.guide-sub{font-size:13px;line-height:1.55;
+ overflow-wrap:anywhere}
+.guide-body pre,.guide-body textarea,.guide-body table,
+.guide-body input,.guide-body select{width:100%!important;
+ max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;
+ word-break:break-word}
+.guide-body img{max-width:100%;height:auto}
+
+/* --- 8) Bản đồ toàn màn hình trong trang --- */
+.nh-map-full{position:fixed;inset:0;z-index:10000;background:#e8f2fd;
+ display:none;flex-direction:column}
+.nh-map-full.on{display:flex}
+.nh-map-bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;
+ padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
+ background:linear-gradient(90deg,var(--navy,#003a70),var(--blue,#0068b5));
+ color:#fff}
+.nh-map-back{display:inline-flex;align-items:center;gap:6px;
+ min-height:40px;padding:8px 16px;border:1.5px solid rgba(255,255,255,.55);
+ border-radius:10px;background:rgba(255,255,255,.14);color:#fff;
+ font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+ white-space:nowrap}
+.nh-map-back:active{background:rgba(255,255,255,.3)}
+.nh-map-title{font-size:15px;font-weight:800;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+.nh-map-frame{flex:1 1 auto;width:100%;border:0;display:block;
+ min-height:0;background:#e8f2fd}
+/* Chân trang: một cột canh đúng giữa khung */
+footer.foot-simple .foot-row{display:flex!important;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:7px;width:100%;max-width:560px;margin:0 auto;
+ padding:0 12px!important;box-sizing:border-box}
+footer.foot-simple .foot-copy{order:1;text-align:center;width:100%}
+footer.foot-simple .foot-links{order:2;width:min(100%,400px)}
+footer.foot-simple .foot-bottom{order:3;display:flex;
+ align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+footer.foot-simple .foot-login,footer.foot-simple .foot-demo{
+ justify-self:auto}
+/* Khung nổi giữ kéo đi xem, buông tay trở về chỗ mặc định */
+.float .zfloat{touch-action:none;cursor:grab;
+ -webkit-user-select:none;user-select:none}
+.float.dragging .zfloat{cursor:grabbing}
+.drawer .sheet-h,.guide-head,.modal .card>h3{cursor:grab;
+ touch-action:none;-webkit-user-select:none;user-select:none}
+.nh-snapback{transition:transform .28s ease!important}
+#nhAppRoot #pinMsg:empty{display:none}
+@media(prefers-reduced-motion:reduce){
+ .nh-snapback{transition:none!important}}
+</style>
+<script id="sua-dot-20261230-chieu-js">
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* --- Nút lên/xuống: gắn lại vì mã cũ chạy trước khi cụm
+   nút được tạo trong HTML nên bấm không ăn (đơ). --- */
+function goTop(){
+ var y=window.scrollY||document.documentElement.scrollTop||0;
+ if(y<=2)return;
+ window.scrollTo({top:0,behavior:(reduced.matches
+  ||y>window.innerHeight*2)?"instant":"smooth"});
+}
+function goBottom(){
+ var foot=document.querySelector("footer.foot-simple");
+ var h=foot?foot.getBoundingClientRect().bottom
+   +(window.scrollY||document.documentElement.scrollTop||0)
+  :Math.max(document.documentElement.scrollHeight,
+   document.body?document.body.scrollHeight:0);
+ var target=Math.max(0,h-window.innerHeight);
+ var y=window.scrollY||document.documentElement.scrollTop||0;
+ var beh=(reduced.matches||target-y>window.innerHeight*2)
+  ?"instant":"smooth";
+ window.scrollTo({top:target,behavior:beh});
+ /* hình cuối trang tải xong làm trang dài thêm: tính lại
+    đáy chân trang vài nhịp để xuống đúng cuối trang */
+ [90,350,800].forEach(function(ms){
+  setTimeout(function(){
+   var f=document.querySelector("footer.foot-simple");
+   if(!f)return;
+   var t=Math.max(0,f.getBoundingClientRect().bottom
+    +(window.scrollY||document.documentElement.scrollTop||0)
+    -window.innerHeight);
+   var now=window.scrollY||document.documentElement.scrollTop||0;
+   if(t-now>4)window.scrollTo({top:t,behavior:"instant"});
+  },beh==="instant"?ms:650+ms);
+ });
+}
+[["topBtn",goTop],["topBtnPhone",goTop],
+ ["bottomBtn",goBottom],["bottomBtnPhone",goBottom]
+].forEach(function(pair){
+ var b=document.getElementById(pair[0]);
+ if(!b)return;
+ b.addEventListener("click",function(e){
+  e.preventDefault();e.stopPropagation();pair[1]();
+ });
+});
+
+/* Giữ kéo khung nổi đi chỗ khác để xem nội dung bên dưới,
+   buông tay là khung tự trở về chỗ mặc định cũ. */
+function snapBack(el,clearInline){
+ var r1=el.getBoundingClientRect();
+ clearInline();
+ var r2=el.getBoundingClientRect();
+ var dx=r1.left-r2.left,dy=r1.top-r2.top;
+ if(reduced.matches||(!dx&&!dy))return;
+ el.classList.add("nh-snapback");
+ el.style.transform="translate("+dx+"px,"+dy+"px)";
+ void el.offsetWidth;
+ el.style.transform="";
+ setTimeout(function(){el.classList.remove("nh-snapback")},320);
+}
+
+/* --- Thẻ App Thanh Nhàn: giữ kéo đi đâu cũng được để xem,
+   buông tay trở về cạnh phải mặc định; chạm nhẹ mở app. --- */
+var side=document.querySelector(".nh-side");
+var fab=document.getElementById("nhAppFab");
+if(side&&fab){
+ var drag=null,suppressClick=false;
+ function clampSide(){
+  if(!side.classList.contains("moved"))return;
+  var r=side.getBoundingClientRect();
+  var x=Math.min(Math.max(4,r.left),Math.max(4,window.innerWidth-r.width-4));
+  var y=Math.min(Math.max(4,r.top),
+   Math.max(4,window.innerHeight-r.height-4));
+  side.style.left=x+"px";side.style.top=y+"px";
+ }
+ fab.addEventListener("pointerdown",function(e){
+  if(e.button!==undefined&&e.button>0)return;
+  var r=side.getBoundingClientRect();
+  drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,
+   ox:r.left,oy:r.top,moved:false};
+  try{fab.setPointerCapture(e.pointerId)}catch(err){}
+ });
+ fab.addEventListener("pointermove",function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(!drag.moved&&Math.hypot(dx,dy)<7)return;
+  if(!drag.moved){
+   drag.moved=true;
+   side.classList.add("moved","dragging");
+   side.style.right="auto";side.style.bottom="auto";
+   side.style.left=drag.ox+"px";side.style.top=drag.oy+"px";
+  }
+  e.preventDefault();
+  var r=side.getBoundingClientRect();
+  var x=Math.min(Math.max(4,drag.ox+dx),
+   Math.max(4,window.innerWidth-r.width-4));
+  var y=Math.min(Math.max(4,drag.oy+dy),
+   Math.max(4,window.innerHeight-r.height-4));
+  side.style.left=x+"px";side.style.top=y+"px";
+ });
+ function endDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  if(drag.moved){
+   suppressClick=true;
+   side.classList.remove("dragging");
+   snapBack(side,function(){
+    side.classList.remove("moved");
+    side.style.left="";side.style.top="";
+    side.style.right="";side.style.bottom="";
+   });
+   setTimeout(function(){suppressClick=false},350);
+  }
+  drag=null;
+ }
+ fab.addEventListener("pointerup",endDrag);
+ fab.addEventListener("pointercancel",endDrag);
+ fab.addEventListener("click",function(e){
+  if(suppressClick){e.preventDefault();e.stopPropagation();
+   e.stopImmediatePropagation()}
+ },true);
+ window.addEventListener("resize",clampSide);
+}
+
+
+/* --- Các khung nổi khác cũng giữ kéo để xem, buông tay về
+   chỗ cũ: nút Zalo nổi trên Web, khung giỏ/hướng dẫn/đăng
+   nhập trên Web (nắm đầu khung kéo), nút giỏ nổi trong app.
+   Khung giỏ trong app giữ nguyên kéo dời + co giãn như cũ. --- */
+function dragSnap(el,handle,exclude){
+ if(!el||!handle)return;
+ var d=null,suppress=false;
+ handle.addEventListener("pointerdown",function(e){
+  if(e.button!==undefined&&e.button>0)return;
+  if(exclude&&e.target.closest&&e.target.closest(exclude))return;
+  var r=el.getBoundingClientRect();
+  d={id:e.pointerId,sx:e.clientX,sy:e.clientY,
+   ox:r.left,oy:r.top,moved:false};
+  try{handle.setPointerCapture(e.pointerId)}catch(err){}
+ });
+ handle.addEventListener("pointermove",function(e){
+  if(!d||e.pointerId!==d.id)return;
+  var dx=e.clientX-d.sx,dy=e.clientY-d.sy;
+  if(!d.moved&&Math.hypot(dx,dy)<7)return;
+  d.moved=true;el.classList.add("dragging");
+  e.preventDefault();
+  var r=el.getBoundingClientRect();
+  var baseLeft=r.left-(parseFloat(el.dataset.dragX)||0);
+  var baseTop=r.top-(parseFloat(el.dataset.dragY)||0);
+  var x=Math.min(Math.max(4-baseLeft,dx),
+   Math.max(4-baseLeft,window.innerWidth-r.width-4-baseLeft));
+  var y=Math.min(Math.max(4-baseTop,dy),
+   Math.max(4-baseTop,window.innerHeight-r.height-4-baseTop));
+  el.dataset.dragX=x;el.dataset.dragY=y;
+  el.style.transform="translate("+x+"px,"+y+"px)";
+ });
+ function end(e){
+  if(!d||e.pointerId!==d.id)return;
+  if(d.moved){
+   suppress=true;el.classList.remove("dragging");
+   snapBack(el,function(){
+    el.style.transform="";delete el.dataset.dragX;
+    delete el.dataset.dragY;
+   });
+   setTimeout(function(){suppress=false},350);
+  }
+  d=null;
+ }
+ handle.addEventListener("pointerup",end);
+ handle.addEventListener("pointercancel",end);
+ handle.addEventListener("click",function(e){
+  if(suppress){e.preventDefault();e.stopPropagation();
+   e.stopImmediatePropagation()}
+ },true);
+}
+var floatBox=document.querySelector(".float");
+if(floatBox)dragSnap(floatBox,floatBox.querySelector(".zfloat"));
+document.querySelectorAll(".drawer .sheet").forEach(function(sheet){
+ dragSnap(sheet,sheet.querySelector(".sheet-h"),"button,a,input");
+});
+document.querySelectorAll(".modal .card").forEach(function(card){
+ dragSnap(card,card.querySelector(".guide-head")||card.querySelector("h3"),
+  "button,a,input,select,textarea");
+});
+/* Nút giỏ nổi trong app: mã app đã cho kéo; buông tay thì
+   trả về góc mặc định của nó. */
+var appCartFab=document.getElementById("cartFab");
+if(appCartFab){
+ var fabStart=null;
+ appCartFab.addEventListener("pointerdown",function(e){
+  fabStart={x:e.clientX,y:e.clientY};
+ },true);
+ appCartFab.addEventListener("pointerup",function(e){
+  if(!fabStart)return;
+  var moved=Math.hypot(e.clientX-fabStart.x,e.clientY-fabStart.y)>=7;
+  fabStart=null;
+  if(!moved)return;
+  setTimeout(function(){
+   appCartFab.classList.remove("dragging");
+   snapBack(appCartFab,function(){
+    appCartFab.style.left="";appCartFab.style.top="";
+    appCartFab.style.right="";appCartFab.style.bottom="";
+   });
+  },0);
+ },true);
+}
+
+
+/* --- Đổi mã nội bộ ở trang web: nhập mã mới 6 số một lần,
+   mã mới nhất thay mã mặc định; dữ liệu sao lưu/Drive mang
+   theo mã mới. Chưa đổi thì hai mã mặc định, gõ một lần,
+   sai được 10 lần như cửa nội bộ sẵn có. --- */
+var changePinForm=document.getElementById("changePinForm");
+if(changePinForm){
+ changePinForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  var inp=document.getElementById("newPinCode");
+  var msg=document.getElementById("changePinMessage");
+  var code=(inp.value||"").replace(/\D/g,"").slice(0,6);
+  inp.value=code;
+  if(code.length<6){
+   msg.textContent="Anh chị nhập đủ 6 số mới giúp em nhé.";
+   inp.focus();return;
+  }
+  window.changedPin=code;
+  inp.value="";
+  if(typeof queueDriveAutoSync==="function")queueDriveAutoSync();
+  msg.textContent="Đã đổi mã nội bộ.";
+  if(typeof toast==="function")toast("Đã đổi mã nội bộ");
+ });
+ var newPinInput=document.getElementById("newPinCode");
+ if(newPinInput)newPinInput.addEventListener("input",function(){
+  this.value=this.value.replace(/\D/g,"").slice(0,6);
+ });
+}
+
+/* --- Xem bản đồ: bung toàn màn hình ngay trong trang,
+   có nút Trở về web, không thoát khỏi web (điện thoại và
+   máy tính như nhau). --- */
+var mapBox=null,mapFrame=null,mapTitle=null,lastFocus=null;
+function ensureMap(){
+ if(mapBox)return;
+ mapBox=document.createElement("div");
+ mapBox.className="nh-map-full";
+ mapBox.setAttribute("role","dialog");
+ mapBox.setAttribute("aria-modal","true");
+ mapBox.setAttribute("aria-label","Bản đồ toàn màn hình");
+ mapBox.innerHTML=
+  '<div class="nh-map-bar">'
+  +'<button type="button" class="nh-map-back" id="nhMapBack">'
+  +'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" '
+  +'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
+  +'stroke-linejoin="round" aria-hidden="true">'
+  +'<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>Trở về web</button>'
+  +'<span class="nh-map-title" id="nhMapTitle">Bản đồ</span></div>'
+  +'<iframe class="nh-map-frame" id="nhMapFrame" title="Bản đồ" '
+  +'loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
+  +'allowfullscreen></iframe>';
+ document.body.appendChild(mapBox);
+ mapFrame=mapBox.querySelector("#nhMapFrame");
+ mapTitle=mapBox.querySelector("#nhMapTitle");
+ mapBox.querySelector("#nhMapBack").addEventListener("click",closeMap);
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&mapBox.classList.contains("on"))closeMap();
+ });
+}
+function openMap(query,title){
+ ensureMap();
+ lastFocus=document.activeElement;
+ mapTitle.textContent=title||"Bản đồ";
+ mapFrame.src="https://maps.google.com/maps?q="
+  +encodeURIComponent(query)+"&z=16&output=embed";
+ mapBox.classList.add("on");
+ document.documentElement.style.overflow="hidden";
+ document.body.style.overflow="hidden";
+ var back=mapBox.querySelector("#nhMapBack");
+ if(back)back.focus({preventScroll:true});
+}
+function closeMap(){
+ if(!mapBox)return;
+ mapBox.classList.remove("on");
+ mapFrame.removeAttribute("src");
+ document.documentElement.style.overflow="";
+ document.body.style.overflow="";
+ if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+function queryFromHref(href){
+ var m=/[?&](?:query|q)=([^&#]*)/.exec(href||"");
+ if(!m)return "";
+ try{return decodeURIComponent(m[1].replace(/\+/g," "))}
+ catch(err){return m[1]}
+}
+document.addEventListener("click",function(e){
+ var t=e.target;
+ if(!t||!t.closest)return;
+ if(t.closest("#nhAppRoot"))return; /* trong app giữ nguyên */
+ var a=t.closest('a[href*="google.com/maps"],a[href*="maps.google.com"]');
+ if(a){
+  var q=queryFromHref(a.getAttribute("href")||"")
+   ||"9.870496,106.348852";
+  e.preventDefault();e.stopPropagation();
+  openMap(q,a.textContent.trim()==="Cơ quan"
+   ?"Bản đồ cơ quan":"Bản đồ vị trí");
+  return;
+ }
+ var b=t.closest("button[data-loc-map]");
+ if(!b){
+  var cand=t.closest("button");
+  if(cand&&/Mở bản đồ/.test(cand.textContent||""))b=cand;
+ }
+ if(b){
+  e.preventDefault();e.stopPropagation();
+  var q2="";
+  if(window.surveyLoc&&window.surveyLoc.lat)
+   q2=window.surveyLoc.lat+","+window.surveyLoc.lng;
+  if(!q2){
+   var scope=b.closest(".loc-status,.locrow,section,div")||document;
+   var inp=scope.querySelector
+    ?scope.querySelector('input[id^="demoLocAddr-"],input[data-loc-addr]')
+    :null;
+   if(inp&&inp.value.trim())q2=inp.value.trim();
+  }
+  if(!q2&&(window.locAddress||"").trim())
+   q2=String(window.locAddress).trim();
+  openMap(q2||"9.870496,106.348852","Bản đồ vị trí nhà anh chị");
+ }
+},true);
+})();
+</script>
 </body>
 </html>
