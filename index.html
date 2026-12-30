@@ -17087,6 +17087,123 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  #nhAppRoot [data-screen="home"] .promo .promo-media{min-height:min(30.27cqw,16svh)}
  #nhAppRoot .tab{min-height:min(12.432cqw,6.8svh)}
 }
+/* Tự chọn gói combo: canh đáy hai khung tổng bên phải thẳng
+   hàng với đáy thẻ bên trái cho đồng đều (ý người dùng
+   30/12/2026) — đáy khung "Combo bạn đã chọn" (dòng Tổng giá
+   combo) bằng đáy thẻ Internet cáp quang, đáy khung "Chi phí
+   phát sinh thêm" (dòng Tổng combo + phát sinh thêm) bằng đáy
+   thẻ Camera VNPT. Trước đây khung trên thừa 7px, khung dưới
+   thừa 17px so với hai thẻ đó. Nay đệm trên/dưới khung và
+   khoảng quanh đường kẻ thu lại, chiều cao tối thiểu chốt
+   đúng 129px / 203px (khung dưới bắt đầu ngang thẻ Internet
+   + Mesh), dòng tổng cuối luôn neo sát đáy khung bằng
+   margin-top:auto trên đường kẻ cuối. Chọn thêm gói làm danh
+   sách dài ra thì khung tự cao thêm như cũ, không cắt nội
+   dung. Chỉ áp khi hai cột nằm cạnh nhau (máy tính); màn hẹp
+   bảng tổng xuống dưới / điện thoại ẩn bảng này nên giữ nguyên. */
+@media(min-width:1021px){
+ #combo .sum .sbox{display:flex;flex-direction:column;
+  padding-top:12px;padding-bottom:12px}
+ #combo .sum .sbox:first-child{min-height:129px}
+ #combo .sum .sbox:nth-child(2){min-height:203px}
+ #combo .sum .sbox hr{margin:8px 0}
+ #combo .sum .sbox hr:last-of-type{margin-top:auto;padding-top:8px}
+}
+</style>
+<style id="cuoi-trang-trat-tu-20261230">
+/* ===== Khúc cuối trang web chảy xuống chân trang, xếp lại
+   một trật tự duy nhất (ý người dùng 30/12/2026) =====
+   Trước đây khối "Cần hỗ trợ gì" bị nhiều lớp cũ kéo lệch:
+   tiêu đề thụt dòng nhảy chữ, cột chữ bị bóp còn khoảng 40%
+   bề ngang, hình kỹ thuật đè lên chữ và QR, dòng tin cậy với
+   hàng nút nằm rời rạc, nút Zalo nổi che nút Nhắn Zalo, chân
+   trang dòng "Web demo giới thiệu" rớt xuống hàng riêng.
+   Nay chảy thẳng một mạch: Câu hỏi thường gặp -> hình kỹ
+   thuật -> tiêu đề thẳng mép trái -> mô tả -> số điện thoại
+   -> mã QR -> dòng tin cậy -> hàng nút đều nhau -> chân
+   trang (© / link liên hệ / Nội bộ + Web demo giới thiệu
+   cùng một hàng). Chỉ trang web, app giữ nguyên. */
+
+/* Tiêu đề hai dòng thẳng mép trái, không thụt dòng nào */
+.ctabanner h2 .cta-l1,.ctabanner h2 .cta-l2,
+.ctabanner h2 .cta-l2-ph{margin-left:0!important;white-space:nowrap}
+.ctabanner{border:1.5px solid var(--line)}
+
+/* Chân trang: một cột giữa, từng hàng rõ ràng; nút Nội bộ và
+   chữ Web demo giới thiệu nằm cùng một hàng, canh giữa chiều
+   cao nút (chuẩn chung mọi trang) */
+footer.foot-simple .foot-row{display:grid!important;
+ grid-template-columns:auto auto;justify-content:center;
+ justify-items:center;align-items:center;
+ column-gap:14px;row-gap:10px;text-align:center;
+ padding-right:0!important}
+footer.foot-simple .foot-copy{grid-column:1/-1;order:1;
+ max-width:100%;text-wrap:balance}
+footer.foot-simple .foot-links{grid-column:1/-1;order:2;
+ display:flex;flex-wrap:wrap;justify-content:center;
+ align-items:center;gap:6px 10px;max-width:100%}
+footer.foot-simple .foot-login{order:3;justify-self:end}
+footer.foot-simple .foot-demo{order:4;justify-self:start;
+ align-self:center}
+
+@media(max-width:760px){
+ /* Khối hỗ trợ cuối trang: xếp dọc từng phần, không đè nhau */
+ .ctabanner{display:flex!important;flex-direction:column;
+  margin-top:14px;border-radius:16px;overflow:hidden;
+  min-height:0!important;
+  background:linear-gradient(180deg,#e8f4fc,#f7fcff 55%,#e3f2fc)}
+ .ctabanner .cta-wifi-wrap{display:none!important}
+ .ctabanner img.cta-nhan-phone{order:1;position:static!important;
+  width:100%!important;height:clamp(176px,52vw,224px)!important;
+  min-height:0!important;object-fit:cover;
+  object-position:center 13%;pointer-events:none;
+  -webkit-mask-image:none!important;mask-image:none!important}
+ .ctabanner .in{order:2;position:static;width:auto!important;
+  margin:0!important;padding:16px 16px 2px!important}
+ .ctabanner h2{font-size:clamp(20px,5.9vw,24px);line-height:1.3;
+  color:var(--navy);margin:0 0 8px;text-wrap:nowrap}
+ .ctabanner .in>p{font-size:14.5px;line-height:1.55;
+  max-width:none!important;margin:0;color:var(--mut)}
+ .ctabanner .phone{display:block!important;margin-top:10px;
+  font-size:16px;line-height:1.4}
+ .ctabanner .zalo-qr{flex-direction:row!important;
+  align-items:center;text-align:left;gap:12px;
+  margin:12px 0 0!important;padding:10px 16px 10px 10px!important;
+  background:#fff;border:1.5px solid var(--line);
+  border-radius:12px;width:fit-content;max-width:100%}
+ .ctabanner .zalo-qr-img{width:72px;height:72px;flex:0 0 auto}
+ .ctabanner .zalo-qr-txt{text-align:left}
+ .ctabanner .zalo-qr-txt b{font-size:14px;white-space:nowrap}
+ /* Dòng tin cậy + hàng nút: nằm trong cùng khối, đều hàng */
+ .ph-cta-extra{order:3;display:block;position:static;
+  padding:12px 16px 16px}
+ .ph-trust{border-radius:12px;padding:10px 12px;text-align:center}
+ .ph-trust .t1{display:block;white-space:nowrap;
+  font-size:clamp(11.5px,3.45vw,13.5px);letter-spacing:-.01em}
+ .ph-trust .t2{display:block;margin-top:2px;white-space:nowrap}
+ .ph-cta-btns{display:grid!important;
+  grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+ .ph-cta-btns a,.ph-cta-btns button{display:flex;
+  align-items:center;justify-content:center;min-height:48px;
+  padding:0 8px;border-radius:11px;font-size:15px;
+  line-height:1.25;white-space:nowrap;text-wrap:nowrap}
+ .ph-cta-btns .s{grid-column:1/-1}
+ /* Cuối trang đã có nút Nhắn Zalo/Gọi ngay trong khối và link
+    Zalo ở chân trang: ẩn nút Zalo nổi cho khỏi che hàng nút */
+ body.ph-end .float{opacity:0;visibility:hidden;
+  pointer-events:none}
+ /* Chân trang điện thoại: link một hàng, đệm dưới chừa nút nổi */
+ footer.foot-simple{margin-top:24px}
+ footer.foot-simple .foot-links{flex-wrap:nowrap;gap:6px}
+ footer.foot-simple .foot-links a,
+ footer.foot-simple .foot-links button{padding:0 9px!important;
+  font-size:12.5px;white-space:nowrap}
+}
+@media(max-width:380px){
+ .ctabanner h2{font-size:19px}
+ .ph-cta-btns a,.ph-cta-btns button{font-size:14px;padding:0 4px}
+ footer.foot-simple .foot-row{column-gap:10px}
+}
 </style>
 </body>
 </html>
