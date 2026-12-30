@@ -5282,11 +5282,11 @@ function bumpCartBadge(){
 }
 function addCart(item){
   if(cart.some(function(c){return c.id===item.id})){
-    toast("Gói này đã có trong giỏ rồi! Bấm giỏ cạnh nút Tìm để xem nhé.");
+    toast("Gói này đã có trong giỏ rồi! Bấm giỏ nổi để xem nhé.");
     bumpCartBadge();return;
   }
   cart.push(item);renderCart();
-  toast("Đã thêm vào giỏ: "+item.name+" — bấm giỏ cạnh nút Tìm để xem.");
+  toast("Đã thêm vào giỏ: "+item.name+" — bấm giỏ nổi để xem.");
 }
 function renderCart(){
   if(!cart)return;
@@ -18161,184 +18161,154 @@ document.addEventListener("click",function(e){
   font-size:12px;padding-inline:6px}
 }
 </style>
-<style id="camera-nho-gio-sau-nut-tim-20261230">
-/* Giỏ hàng sau nút Tìm (ý người dùng 30/12/2026 tối, sửa
-   lại cho đúng ý): chưa chọn gì thì không hiện. Có hàng và
-   đang ở giữa trang mới nhảy ra, và CHỈ nằm ngay phía sau
-   nút Tìm của thanh tìm trong mục "Tự chọn gói combo
-   Internet" — không để ở thanh tìm dài phía trên gần menu,
-   cũng không theo các thanh tìm mục khác. Lăn chuột tới bờ
-   đầu trang hoặc bờ cuối trang (chân trang) thì giỏ này ẩn
-   đi, vì ở đó trên menu đã có giỏ hàng rồi; rời khỏi hai bờ
-   đó, về giữa trang là giỏ hiện lại sau nút Tìm của mục
-   combo như trước. Kéo giỏ đi chỗ khác thì nút Tìm trở về
-   lấp chỗ trống đó; chạm chỗ khác thì giỏ trở về sau nút
-   Tìm. Số đếm chỉ là con số mảnh, không nền. */
-.ph-search,.searchbar{transition:padding-right .38s cubic-bezier(.2,1.2,.4,1)}
-.ph-search.web-cart-slot,.searchbar.web-cart-slot{
- padding-right:56px!important}
-#webCartDrag{position:fixed;left:0;top:0;z-index:88;width:46px;
- height:40px;display:none;place-items:center;padding:0;
- border:1.5px solid var(--sky);border-radius:8px;
- background:var(--pale2);color:var(--blue);cursor:grab;
+<style id="gio-noi-web-luu-dong-20261230">
+/* Giỏ nổi lưu động ngoài trang web (ý người dùng 30/12/2026
+   tối): chọn gói là giỏ nổi hiện ra như trong app, kéo tới
+   kéo lui đi đâu cũng được và nằm yên chỗ đó, chạm nhẹ mở
+   khung giỏ, chạm hai cái liên tiếp thì giỏ nổi tự tắt;
+   chọn thêm gói là giỏ hiện lại. Không còn neo sau nút Tìm
+   của mục combo hay ẩn ở đầu/cuối trang nữa. */
+#webCartDrag{position:fixed;left:0;top:0;z-index:88;width:56px;
+ height:56px;display:none;flex-direction:column;align-items:center;
+ justify-content:center;gap:1px;padding:0;
+ border:1.5px solid rgba(0,87,184,.65);border-radius:16px;
+ background:rgba(255,255,255,.55);color:#00509e;cursor:grab;
+ -webkit-backdrop-filter:blur(6px) saturate(1.3);
+ backdrop-filter:blur(6px) saturate(1.3);
  touch-action:none;-webkit-user-select:none;user-select:none;
  -webkit-tap-highlight-color:transparent;
- box-shadow:0 6px 16px rgba(0,87,184,.18);
+ box-shadow:0 10px 24px rgba(0,47,110,.25),
+  inset 0 1px 0 rgba(255,255,255,.65);
  opacity:0;visibility:hidden;pointer-events:none;
  transition:opacity .2s ease,visibility 0s linear .2s}
-#webCartDrag.show{display:grid;opacity:1;visibility:visible;
+#webCartDrag.show{display:flex;opacity:1;visibility:visible;
  pointer-events:auto;transition:opacity .2s ease,visibility 0s}
-#webCartDrag.returning{transition:left .3s ease,top .3s ease,
- opacity .2s ease,visibility 0s}
-#webCartDrag.dragging{cursor:grabbing;background:#fff;
- box-shadow:0 12px 26px rgba(0,47,110,.3)}
-#webCartDrag svg{width:23px;height:23px;display:block;
+#webCartDrag.dragging{cursor:grabbing;background:rgba(255,255,255,.8);
+ box-shadow:0 16px 32px rgba(0,47,110,.35);transform:scale(1.06)}
+#webCartDrag svg{width:25px;height:25px;display:block;pointer-events:none;
+ filter:drop-shadow(0 1px 2px rgba(255,255,255,.95))}
+#webCartDrag .lb{font-size:9.5px;font-weight:800;line-height:1;
+ letter-spacing:.04em;pointer-events:none;
+ text-shadow:0 1px 3px rgba(255,255,255,.95)}
+#webCartDrag .cart-badge{position:absolute;top:-7px;right:-5px;
+ background:#e60a28;color:#fff;font-style:normal;font-size:11.5px;
+ font-weight:800;min-width:21px;height:21px;border-radius:7px;
+ display:grid;place-items:center;padding:0 5px;border:2px solid #fff;
  pointer-events:none}
-#webCartDrag .cart-badge{position:absolute!important;top:2px;
- right:5px;transform:none!important;background:transparent!important;
- border:0!important;box-shadow:none!important;color:var(--blue)!important;
- font-style:normal;font-weight:600!important;font-size:12px!important;
- line-height:1;min-width:0!important;width:auto;height:auto!important;
- padding:0!important;margin:0!important;pointer-events:none}
-#webCartDrag:focus-visible{outline:2px solid var(--sky);
+#webCartDrag .cart-badge.bump{animation:webCartBump .45s ease}
+@keyframes webCartBump{0%{transform:scale(1)}35%{transform:scale(1.45)}
+ 65%{transform:scale(.92)}100%{transform:scale(1)}}
+#webCartDrag:focus-visible{outline:2.5px solid var(--sky);
  outline-offset:2px}
-@keyframes webCartPop{0%{transform:translateX(-38px) scale(.4)
- rotate(-10deg);opacity:0}
- 55%{transform:translateX(5px) scale(1.2) rotate(4deg);opacity:1}
- 75%{transform:translateX(-2px) scale(.92) rotate(-2deg);opacity:1}
+@keyframes webCartPop{0%{transform:translateY(16px) scale(.4);opacity:0}
+ 55%{transform:translateY(-3px) scale(1.18);opacity:1}
+ 75%{transform:scale(.94);opacity:1}
  100%{transform:none;opacity:1}}
-#webCartDrag.pop{animation:webCartPop .55s cubic-bezier(.2,1.4,.4,1)}
-#webCartDrag .cart-badge{text-shadow:0 0 4px #fff,0 0 4px #fff}
+#webCartDrag.pop{animation:webCartPop .5s cubic-bezier(.2,1.4,.4,1)}
 @media(prefers-reduced-motion:reduce){
- #webCartDrag.pop{animation:none}
- #webCartDrag.returning,.ph-search,.searchbar{transition:none}}
+ #webCartDrag.pop,#webCartDrag .cart-badge.bump{animation:none}
+ #webCartDrag.dragging{transform:none}}
 </style>
-<script id="gio-sau-nut-tim-20261230-js">
-/* Giỏ hàng kéo được sau nút Tìm (ý người dùng 30/12/2026 tối,
-   sửa lại cho đúng ý): có hàng và đang ở giữa trang mới hiện,
-   mặc nhiên neo ngay sau nút Tìm của riêng mục "Tự chọn gói
-   combo Internet", không để ở thanh tìm dài phía trên gần
-   menu. Lăn tới bờ đầu trang hoặc bờ cuối trang thì ẩn; ở
-   giữa trang thì hiện lại như trước. Giữ ngón tay kéo đi đâu
-   cũng được, kéo đi thì nút Tìm lấp lại chỗ trống; chạm chỗ
-   khác thì giỏ trở về sau nút Tìm. Chạm nhẹ (không kéo) là
-   mở giỏ như cũ. */
+<script id="gio-noi-web-luu-dong-20261230-js">
+/* Giỏ nổi lưu động ngoài trang web (ý người dùng 30/12/2026
+   tối): chưa chọn gì thì không hiện; chọn gói là giỏ nổi
+   bay ra. Kéo đi đâu giỏ nằm yên đó, không tự trở về chỗ
+   cũ. Chạm nhẹ một cái mở khung giỏ; chạm hai cái liên
+   tiếp giỏ nổi tự tắt, chọn thêm gói là hiện lại đúng chỗ
+   đã kéo. Khung giỏ đang mở, vào app hoặc vào nội bộ thì
+   giỏ nổi ẩn. Chạm đúp lên đầu khung giỏ cũng thu giỏ lại. */
 (function(){
  if(document.getElementById("webCartDrag"))return;
  var btn=document.createElement("button");
  btn.type="button";btn.id="webCartDrag";
- btn.className="js-cart-open";
  btn.setAttribute("aria-label","Mở giỏ hàng, giỏ đang trống");
  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2.5 3h2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L19.5 7H6"/></svg>'
-  +'<i class="cart-badge js-cart-count">0</i>';
+  +'<span class="lb">Giỏ</span><i class="cart-badge js-cart-count">0</i>';
  document.body.appendChild(btn);
  if(typeof renderCart==="function")renderCart();
 
- var slotBar=null,free=false,freeX=0,freeY=0,wasShow=false,lastCount=0,lastBar=null;
+ var dismissed=false,placed=false,freeX=0,freeY=0,
+     wasShow=false,lastCount=0;
  function count(){
   if(typeof cartCountTotal==="function")return cartCountTotal();
   var el=document.getElementById("cartCount");
   return el?parseInt(el.textContent,10)||0:0;
  }
- function setSlot(bar){
-  if(slotBar===bar)return;
-  if(slotBar)slotBar.classList.remove("web-cart-slot");
-  slotBar=bar;
-  if(slotBar)slotBar.classList.add("web-cart-slot");
+ function drawerEl(){return document.getElementById("cartDrawer")}
+ function drawerOpen(){
+  var d=drawerEl();
+  return !!(d&&d.classList.contains("open")&&!d.closest("#nhAppRoot"));
  }
- /* Chỉ ẩn ở hai bờ trang: lăn chuột tới bờ đầu trang hoặc
-    bờ cuối trang (chân trang) thì giỏ sau nút Tìm ẩn, vì ở
-    đó trên menu đã có giỏ hàng rồi. Rời hai bờ, đang ở giữa
-    trang thì giỏ hiện lại như trước — không xét menu còn
-    thấy hay đã khuất nữa. */
- function atPageEdge(){
-  var y=window.scrollY||document.documentElement.scrollTop||0;
-  var docH=Math.max(document.documentElement.scrollHeight,
-   document.body?document.body.scrollHeight:0);
-  if(y<=2)return true; /* bờ đầu trang */
-  if(docH>window.innerHeight&&
-     y+window.innerHeight>=docH-2)return true; /* bờ cuối trang */
-  return false;
- }
- function dockTarget(){
-  if(document.body.classList.contains("nh-app-open")||
-     document.body.classList.contains("view-internal"))return null;
-  if(atPageEdge())return null;
-  /* Ô giỏ CHỈ gắn ngay sau nút Tìm của thanh tìm trong mục
-     "Tự chọn gói combo Internet" (nút #comboSearchBtn), giữ
-     nguyên chỗ đó như trước. Không gắn ở thanh tìm dài phía
-     trên gần menu, cũng không theo thanh tìm của mục khác:
-     bình thường chỉ có nút Tìm, có hàng thì Tìm xích lên
-     trước một chút, giỏ trượt động ra nhét phía sau. Thanh
-     tìm combo chưa tới lượt hiện trên màn hình thì giỏ cũng
-     chưa hiện. */
-  var tim=document.getElementById("comboSearchBtn");
-  if(!tim)return null;
-  var bar=tim.closest(".searchbar");
-  if(!bar)return null;
-  var br=bar.getBoundingClientRect(),r=tim.getBoundingClientRect();
-  if(br.width<140||r.width<20||r.bottom<10||
-     r.top>window.innerHeight-10)return null;
-  return {bar:bar,tim:tim};
- }
- function placeDocked(t){
-  var br=t.bar.getBoundingClientRect();
-  var tr=t.tim.getBoundingClientRect();
-  btn.style.height=Math.max(36,Math.round(tr.height))+"px";
-  btn.style.left=Math.round(Math.min(br.right-50,window.innerWidth-52))+"px";
-  btn.style.top=Math.round(tr.top)+"px";
+ function blocked(){
+  return document.body.classList.contains("nh-app-open")||
+   document.body.classList.contains("view-internal");
  }
  function clampFree(){
   freeX=Math.min(Math.max(4,freeX),
-   Math.max(4,window.innerWidth-50));
+   Math.max(4,window.innerWidth-60));
   freeY=Math.min(Math.max(4,freeY),
-   Math.max(4,window.innerHeight-btn.offsetHeight-4));
+   Math.max(4,window.innerHeight-60));
   btn.style.left=Math.round(freeX)+"px";
   btn.style.top=Math.round(freeY)+"px";
+ }
+ /* Chỗ hiện đầu tiên: góc dưới phải, nằm trên nút Zalo nổi
+    và thanh dưới điện thoại, né thẻ App Thanh Nhàn ở mép
+    phải; sau đó người coi kéo đâu giỏ ở đó. */
+ function defaultPos(){
+  freeX=window.innerWidth-68;
+  freeY=window.innerHeight-142;
+  [".float",".ph-bottomnav"].forEach(function(sel){
+   var el=document.querySelector(sel);if(!el)return;
+   var r=el.getBoundingClientRect();
+   if(r.height>4&&r.bottom>window.innerHeight-170&&
+      r.top<window.innerHeight)
+    freeY=Math.min(freeY,r.top-66);
+  });
+  var side=document.querySelector(".nh-side");
+  if(side){
+   var sr=side.getBoundingClientRect();
+   if(sr.width>4&&freeX<sr.right&&freeX+56>sr.left&&
+      freeY<sr.bottom&&freeY+56>sr.top)
+    freeX=sr.left-66;
+  }
+  clampFree();
  }
  function pop(){
   btn.classList.remove("pop");void btn.offsetWidth;
   btn.classList.add("pop");
  }
  function update(){
-  var c=count(),t=c>0?dockTarget():null;
-  var show=!!t;
+  var c=count();
+  if(c>lastCount)dismissed=false; /* chọn thêm: giỏ hiện lại */
+  if(c===0)dismissed=false;
+  var show=c>0&&!dismissed&&!blocked()&&!drawerOpen();
   if(!show){
-   /* Về đầu/cuối trang, mở app/nội bộ, hoặc giỏ trống:
-      giỏ này ẩn và quên vị trí đã kéo, lần sau hiện lại
-      đúng sau nút Tìm. */
-   free=false;setSlot(null);
-   btn.classList.remove("show","pop","returning");
+   btn.classList.remove("show","pop");
    wasShow=false;lastCount=c;return;
   }
-  if(free){
-   setSlot(null); /* nút Tìm lấp lại chỗ giỏ đã rời đi */
-   clampFree();
-  }else{
-   setSlot(t.bar);placeDocked(t);
-  }
+  if(!placed){placed=true;defaultPos()}else clampFree();
   btn.classList.add("show");
-  if(!wasShow||c>lastCount||(!free&&lastBar&&lastBar!==t.bar))
-   pop(); /* mới có hàng / chọn thêm: giỏ trượt ra sau nút Tìm combo */
-  wasShow=true;lastCount=c;lastBar=t.bar;
+  btn.setAttribute("aria-label",
+   "Mở giỏ hàng, đang có "+c+" gói đã chọn");
+  if(!wasShow||c>lastCount)pop();
+  wasShow=true;lastCount=c;
  }
  var ticking=false;
  function queue(){
   if(ticking)return;ticking=true;
   requestAnimationFrame(function(){ticking=false;update()});
  }
- window.addEventListener("scroll",queue,{passive:true});
  window.addEventListener("resize",queue);
- /* Menu trên trượt ẩn/hiện xong là xét lại ngay, không chờ */
- var headerEl=document.querySelector("header");
- if(headerEl)headerEl.addEventListener("transitionend",queue);
  new MutationObserver(queue).observe(document.body,
   {attributes:true,attributeFilter:["class"]});
  var countEl=document.getElementById("cartCount");
  if(countEl)new MutationObserver(queue).observe(countEl,
   {childList:true,characterData:true,subtree:true});
+ var drawer=drawerEl();
+ if(drawer)new MutationObserver(queue).observe(drawer,
+  {attributes:true,attributeFilter:["class"]});
 
- /* Kéo giỏ bằng ngón tay/chuột; chạm nhẹ mở giỏ. */
+ /* Kéo giỏ bằng ngón tay/chuột: kéo đâu nằm yên đó. */
  var drag=null,suppressClick=false;
  btn.addEventListener("pointerdown",function(e){
   if(e.button!==undefined&&e.button>0)return;
@@ -18352,10 +18322,9 @@ document.addEventListener("click",function(e){
   var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
   if(!drag.moved&&Math.hypot(dx,dy)<7)return;
   if(!drag.moved){
-   drag.moved=true;free=true;
-   btn.classList.remove("pop","returning");
+   drag.moved=true;
+   btn.classList.remove("pop");
    btn.classList.add("dragging");
-   setSlot(null); /* nút Tìm trở về lấp chỗ ngay khi kéo đi */
   }
   e.preventDefault();
   freeX=drag.ox+dx;freeY=drag.oy+dy;clampFree();
@@ -18371,41 +18340,66 @@ document.addEventListener("click",function(e){
  }
  btn.addEventListener("pointerup",endDrag);
  btn.addEventListener("pointercancel",endDrag);
+
+ /* Chạm nhẹ một cái: mở khung giỏ. Chạm hai cái liên tiếp:
+    giỏ nổi tự tắt. Chờ một nhịp ngắn để phân biệt hai cái. */
+ var tapTimer=null,lastTap=0;
+ function openNow(){
+  if(typeof openCart==="function")openCart();
+  else if(typeof toggleCart==="function")toggleCart();
+ }
  btn.addEventListener("click",function(e){
   if(suppressClick){e.preventDefault();e.stopPropagation();return}
-  if(typeof toggleCart==="function")toggleCart();
+  if(e.detail===0){openNow();return} /* phím Enter/Space */
+  var now=Date.now();
+  if(tapTimer&&now-lastTap<380){
+   clearTimeout(tapTimer);tapTimer=null;lastTap=0;
+   dismissed=true;update();return;
+  }
+  lastTap=now;
+  tapTimer=setTimeout(function(){
+   tapTimer=null;lastTap=0;openNow();
+  },330);
  });
  btn.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){dockBack();return}
+  if(e.key==="Escape"){dismissed=true;update();return}
   var step=e.shiftKey?36:12;
   if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"]
      .indexOf(e.key)<0)return;
   e.preventDefault();
-  if(!free){
-   var r=btn.getBoundingClientRect();
-   freeX=r.left;freeY=r.top;free=true;
-  }
   if(e.key==="ArrowLeft")freeX-=step;
   else if(e.key==="ArrowRight")freeX+=step;
   else if(e.key==="ArrowUp")freeY-=step;
   else freeY+=step;
-  update();
+  clampFree();
  });
- /* Chạm chỗ khác: giỏ bay về sau nút Tìm. */
- function dockBack(){
-  if(!free)return;
-  free=false;
-  btn.classList.add("returning");
-  update();
-  setTimeout(function(){btn.classList.remove("returning")},340);
+
+ /* Chạm đúp lên đầu khung giỏ ngoài web: thu giỏ lại như
+    bấm dấu trừ. Kéo đầu khung vẫn dời khung như cũ. */
+ if(drawer&&!drawer.closest("#nhAppRoot")){
+  var head=drawer.querySelector(".sheet-h");
+  if(head){
+   var headDown=null,lastHeadTap=0;
+   head.addEventListener("pointerdown",function(e){
+    if(e.target.closest&&e.target.closest("button")){headDown=null;return}
+    headDown={x:e.clientX,y:e.clientY};
+   });
+   head.addEventListener("pointerup",function(e){
+    if(!headDown)return;
+    var moved=Math.hypot(e.clientX-headDown.x,
+     e.clientY-headDown.y)>=7;
+    headDown=null;
+    if(moved||!drawer.classList.contains("open"))return;
+    var now=Date.now();
+    if(now-lastHeadTap<380){
+     lastHeadTap=0;
+     var min=drawer.querySelector("[data-close-cart]");
+     if(min)min.click();
+     else if(typeof closeCart==="function")closeCart();
+    }else lastHeadTap=now;
+   });
+  }
  }
- document.addEventListener("pointerdown",function(e){
-  if(!free||drag)return;
-  if(e.target===btn||btn.contains(e.target))return;
-  var drawer=document.getElementById("cartDrawer");
-  if(drawer&&drawer.contains(e.target))return;
-  dockBack();
- },true);
  update();
  setTimeout(update,350);
  setInterval(queue,700); /* lưới an toàn: số giỏ đổi là giỏ hiện ngay */
@@ -18821,6 +18815,29 @@ body main .dash-stat small,body main .ph-ih-card small{
  box-shadow:none;color:var(--navy);font-weight:400;
  text-shadow:0 1px 10px rgba(255,255,255,.95),
   0 0 3px rgba(255,255,255,.95)}
+</style>
+<style id="sao-chep-don-tron-chu-20261230">
+/* Hai nút chân giỏ trọn chữ (ý người dùng 30/12/2026 tối):
+   nút Sao chép đơn bị mất chữ N ở mép phải vì cột của nó hẹp
+   hơn chữ. Nay cỡ chữ hai nút co theo bề ngang khung giỏ
+   (cqw), đệm/icon/gap thu gọn, cột Sao chép đơn được nới ra,
+   chữ một dòng nằm trọn trong nút ở mọi bề ngang; khung bị
+   kéo hẹp dưới 300px thì hai nút xếp chồng, mỗi nút trọn
+   một hàng. Giỏ trong app cũng khóa chữ một dòng như vậy. */
+.drawer#cartDrawer{container-type:inline-size}
+.drawer#cartDrawer .sheet-f{padding-inline:12px;
+ grid-template-columns:minmax(0,1.28fr) minmax(0,.92fr);gap:8px}
+.drawer#cartDrawer .sheet-f .btn{gap:4px;padding:8px 5px!important;
+ font-size:clamp(11px,3.7cqw,14px);letter-spacing:-.02em;
+ white-space:nowrap}
+.drawer#cartDrawer .sheet-f .btn .btn-ico{width:14px;height:14px;
+ flex:none}
+.drawer#cartDrawer .sheet-f .btn span{white-space:nowrap;
+ overflow:visible;overflow-wrap:normal}
+@container (max-width:300px){
+ .drawer#cartDrawer .sheet-f{grid-template-columns:minmax(0,1fr)}
+}
+#nhAppRoot .cartdrawer .sheet-f .fbtn{white-space:nowrap}
 </style>
 </body>
 </html>
