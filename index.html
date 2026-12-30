@@ -3779,9 +3779,9 @@ document.addEventListener('error',function(e){
   <div><p>Xuất file sao lưu để giữ dữ liệu; nhập lại khi cần.</p></div>
   <div class="dash-actions">
    <button class="btn ghost sm" type="button" id="dashExport">Xuất thuê bao</button>
-   <button class="btn ghost sm" type="button" id="dashClear">Xóa lịch sử</button>
    <button class="btn ghost sm" type="button" id="backupExport">Xuất <span class="hide-phone">file </span>sao lưu</button>
    <label class="btn ghost sm" style="cursor:pointer">Nhập <span class="hide-phone">file </span>sao lưu<input type="file" id="backupImport" accept=".json" hidden></label>
+   <button class="btn ghost sm" type="button" id="dashClear">Xóa lịch sử</button>
   </div>
   </div>
 
@@ -10629,8 +10629,16 @@ body.nh-app-open .nh-screen .drawer .sheet{max-height:min(560px,68dvh)}
             <div class="pin-card" id="pinCard">
               <span class="ring"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="15.7" r="1.3" fill="currentColor" stroke="none"/></svg></span>
               <h3 id="pinTitle">Nhập mã nội bộ</h3>
+              <div class="pin-switch" id="pinSwitch" role="group" aria-label="Nhập mã hoặc đổi mã nội bộ">
+                <span class="pin-switch-thumb" aria-hidden="true"></span>
+                <button type="button" data-pin-switch="enter" class="on" aria-pressed="true">Nhập mã</button>
+                <button type="button" data-pin-switch="change" aria-pressed="false">Đổi mã</button>
+              </div>
               <p id="pinMsg"></p>
-              <div class="pin-dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="pin-rows">
+                <div class="pin-row on" id="pinRow1"><span class="pin-row-lb" id="pinRow1Lb" hidden>Mã mới</span><div class="pin-dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="pin-row" id="pinRow2" hidden><span class="pin-row-lb">Nhập lại mã mới</span><div class="pin-dots" id="pinDots2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              </div>
               <div class="pin-pad" id="pinPad">
                 <button type="button" data-pin-key="1">1</button><button type="button" data-pin-key="2">2</button><button type="button" data-pin-key="3">3</button>
                 <button type="button" data-pin-key="4">4</button><button type="button" data-pin-key="5">5</button><button type="button" data-pin-key="6">6</button>
@@ -11925,11 +11933,22 @@ renderInbox();
    định của chủ trang (một trong hai mã ấn định, cùng cửa nội bộ
    trang web), gõ đúng 6 số là vào luôn. Nút khóa trên đầu mục
    bấm là khóa lại ngay */
-var pinEntry = '', pinMode = 'enter', pinAttempts = 0;
+var pinEntry = '', pinMode = 'enter', pinAttempts = 0,
+    pinNew = '', pinFromUnlocked = false, pinUnlockedSession = false;
 function paintPin(){
+  var first = pinMode === 'change' ? pinNew : pinEntry;
   document.querySelectorAll('#pinDots i').forEach(function(d, i){
-    d.classList.toggle('on', i < pinEntry.length);
+    d.classList.toggle('on', i < first.length);
   });
+  document.querySelectorAll('#pinDots2 i').forEach(function(d, i){
+    d.classList.toggle('on', pinMode === 'change' && i < pinEntry.length);
+  });
+  var row1 = document.getElementById('pinRow1'),
+      row2 = document.getElementById('pinRow2');
+  if (row1) row1.classList.toggle('on',
+    pinMode !== 'change' || pinNew.length < 6);
+  if (row2) row2.classList.toggle('on',
+    pinMode === 'change' && pinNew.length >= 6);
 }
 function pinSay(title, msg, err){
   document.getElementById('pinTitle').textContent = title;
@@ -11937,25 +11956,43 @@ function pinSay(title, msg, err){
   m.textContent = msg;
   m.classList.toggle('err', !!err);
 }
+function setPinMode(mode){
+  pinMode = mode; pinEntry = ''; pinNew = '';
+  var sw = document.getElementById('pinSwitch');
+  if (sw) {
+    sw.classList.toggle('change', mode === 'change');
+    sw.querySelectorAll('[data-pin-switch]').forEach(function(b){
+      var on = b.getAttribute('data-pin-switch') === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.getElementById('pinRow2').hidden = mode !== 'change';
+  document.getElementById('pinRow1Lb').hidden = mode !== 'change';
+  pinSay(mode === 'change' ? 'Đổi mã nội bộ' : 'Nhập mã nội bộ', '');
+  paintPin();
+}
 function unlockInbox(){
-  pinEntry = ''; paintPin();
+  pinUnlockedSession = true;
+  pinFromUnlocked = false;
+  setPinMode('enter');
   document.getElementById('inboxLock').hidden = true;
   document.getElementById('inboxMain').hidden = false;
   document.getElementById('inboxLockBtn').hidden = false;
 }
 function lockInbox(){
-  pinMode = 'enter';
-  pinEntry = ''; paintPin();
+  pinUnlockedSession = false;
+  pinFromUnlocked = false;
+  setPinMode('enter');
   document.getElementById('inboxLock').hidden = false;
   document.getElementById('inboxMain').hidden = true;
   document.getElementById('inboxLockBtn').hidden = true;
-  pinSay('Nhập mã nội bộ', '');
 }
 function pinWrong(msg){
   var card = document.getElementById('pinCard');
   card.classList.remove('shake'); void card.offsetWidth;
   card.classList.add('shake');
-  pinEntry = ''; paintPin();
+  pinEntry = ''; pinNew = ''; paintPin();
   pinSay(document.getElementById('pinTitle').textContent, msg, true);
 }
 document.getElementById('pinPad').addEventListener('click', function(e){
@@ -11964,21 +12001,38 @@ document.getElementById('pinPad').addEventListener('click', function(e){
     pinWrong('Đã khóa nội bộ do nhập sai mã đủ 10 lần.'); return;
   }
   var k = b.getAttribute('data-pin-key');
-  if (k === 'del') { pinEntry = pinEntry.slice(0, -1); paintPin(); return; }
+  if (k === 'del') {
+    if (pinEntry.length) pinEntry = pinEntry.slice(0, -1);
+    else if (pinMode === 'change' && pinNew.length)
+      pinNew = pinNew.slice(0, -1);
+    paintPin(); return;
+  }
+  /* Đổi mã: hàng trên nhập mã mới đủ 6 số là tự chuyển xuống
+     hàng dưới nhập lại; hai hàng giống nhau mới đổi. */
+  if (pinMode === 'change' && pinNew.length < 6) {
+    pinNew += k; paintPin(); return;
+  }
   if (pinEntry.length >= 6) return;
   pinEntry += k; paintPin();
   if (pinEntry.length < 6) return;
   setTimeout(async function(){
     if (pinMode === 'change') {
+      if (!pinUnlockedSession) { setPinMode('enter'); return; }
+      if (pinEntry !== pinNew) {
+        pinWrong('Hai lần nhập chưa giống nhau. Nhập lại mã mới giúp em nhé.');
+        return;
+      }
       window.changedPin = pinEntry;
-      pinMode = 'enter'; pinAttempts = 0;
+      pinAttempts = 0;
       if (readDriveCfg()) {
         fetch(driveCfg.url, {method:'POST', mode:'no-cors',
           headers:{'Content-Type':'text/plain;charset=utf-8'},
           body:JSON.stringify({key:driveCfg.key, action:'setPin',
             pin:window.changedPin})}).catch(function(){});
       }
-      unlockInbox();
+      var backInside = pinFromUnlocked;
+      if (backInside) unlockInbox();
+      else setPinMode('enter');
       toast('Đã đổi mã nội bộ — lần sau nhập mã mới này');
       return;
     }
@@ -11995,12 +12049,55 @@ document.getElementById('pinPad').addEventListener('click', function(e){
     }
   }, 140);
 });
+/* Thanh trượt Nhập mã / Đổi mã: bấm hoặc kéo qua kéo lại đều được.
+   Đang ở trong mục Tôi mà trượt về Nhập mã (không đổi nữa) là
+   thoát ra lại mục Tôi; ở ngoài trượt về Nhập mã là nhập mật mã. */
+(function(){
+  var sw = document.getElementById('pinSwitch');
+  if (!sw) return;
+  function go(mode){
+    if (mode === pinMode) return;
+    /* Chưa nhập đúng mã hiện tại thì chưa đổi mã được: kéo qua
+       Đổi mã ở màn khóa chỉ nhắc nhập mã trước, vào trong mục
+       Tôi rồi mới kéo qua đổi mã (hai hàng nhập) được. */
+    if (mode === 'change' && !pinUnlockedSession) {
+      var card = document.getElementById('pinCard');
+      card.classList.remove('shake'); void card.offsetWidth;
+      card.classList.add('shake');
+      pinSay('Nhập mã nội bộ',
+        'Nhập mã hiện tại vào trong trước, rồi mới đổi mã được nhé.', true);
+      return;
+    }
+    if (mode === 'enter' && pinFromUnlocked) { unlockInbox(); return; }
+    setPinMode(mode);
+  }
+  sw.querySelectorAll('[data-pin-switch]').forEach(function(b){
+    b.addEventListener('click', function(){
+      go(b.getAttribute('data-pin-switch'));
+    });
+  });
+  var dragging = false;
+  function fromX(x){
+    var r = sw.getBoundingClientRect();
+    go(x - r.left < r.width / 2 ? 'enter' : 'change');
+  }
+  sw.addEventListener('pointerdown', function(e){
+    dragging = true;
+    try { sw.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  sw.addEventListener('pointermove', function(e){
+    if (dragging) fromX(e.clientX);
+  });
+  ['pointerup','pointercancel'].forEach(function(ev){
+    sw.addEventListener(ev, function(){ dragging = false; });
+  });
+})();
 document.getElementById('changePinBtn').addEventListener('click', function(){
-  pinMode = 'change'; pinEntry = ''; paintPin();
+  pinFromUnlocked = true;
   document.getElementById('inboxLock').hidden = false;
   document.getElementById('inboxMain').hidden = true;
   document.getElementById('inboxLockBtn').hidden = true;
-  pinSay('Đổi mã nội bộ', '');
+  setPinMode('change');
 });
 document.getElementById('inboxLockBtn').addEventListener('click', lockInbox);
 document.getElementById('clearDone').addEventListener('click', function(){
@@ -17927,5 +18024,138 @@ document.addEventListener("click",function(e){
 },true);
 })();
 </script>
+<style id="sua-dot-20261230-toi">
+/* ===== Sửa đợt tối 30/12/2026 (ý người dùng) =====
+   1) Web — Chọn gói theo nhu cầu + khối 6 ô dịch vụ trên điện
+      thoại: hai bên còn trống nhiều làm ô bị hẹp, chữ bị mất.
+      Nay ô giãn hết bề ngang khung, chữ nhỏ lại và nằm trọn
+      trong ô (dài thì xuống dòng trong ô, không cắt mất chữ).
+   2) App — thanh trượt Nhập mã / Đổi mã ở màn mã nội bộ: kéo
+      qua Đổi mã thì hiện hai hàng nhập mã mới + nhập lại, kéo
+      về Nhập mã thì nhập mật mã như thường. */
+
+/* --- 1a) Chọn gói theo nhu cầu: chữ trọn trong ô mọi máy --- */
+#chon-sim .opts{width:100%;justify-content:stretch}
+#chon-sim .opt{width:100%;height:100%;white-space:normal;
+ overflow:visible;justify-content:flex-start}
+#chon-sim .opt>span:last-child{flex:1 1 auto;min-width:0;
+ overflow-wrap:break-word;line-height:1.3}
+@media(max-width:760px){
+ #chon-sim .acc-b{padding-inline:10px}
+ #chon-sim .quiz-head{gap:8px}
+ #chon-sim .quiz-head b{font-size:14.5px;line-height:1.35;
+  min-width:0;overflow-wrap:break-word}
+ #chon-sim .opts{grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;margin-top:9px}
+ #chon-sim .opt{gap:7px;padding:7px 8px;min-height:54px;
+  font-size:clamp(11px,3.2vw,12.5px)}
+ #chon-sim .opt-ic{width:28px;height:28px;border-radius:8px;
+  font-size:15px}
+ #chon-sim .opt-ic .bico svg{width:16px;height:16px}
+}
+/* --- 1b) Sáu ô dịch vụ: giãn hết bề ngang, hết trống hai bên --- */
+@media(max-width:760px){
+ .tabs .tabs-in{padding:8px 10px;gap:6px}
+ .tabs .tab{font-size:11.5px;gap:4px;padding:6px 2px}
+ .tabs .tab>span:last-child{min-width:0;white-space:nowrap}
+}
+@media(max-width:380px){
+ .tabs .tabs-in{padding:8px 8px;gap:5px}
+ .tabs .tab{font-size:11px}
+}
+
+/* --- 2) Thanh trượt Nhập mã / Đổi mã trong app --- */
+#nhAppRoot .pin-switch{position:relative;display:grid;
+ grid-template-columns:1fr 1fr;width:min(74cqw,100%);
+ min-height:11.081cqw;padding:0.811cqw;border-radius:999px;
+ background:#e8f4fc;border:1.5px solid #c4e2f5;
+ touch-action:none;-webkit-user-select:none;user-select:none}
+#nhAppRoot .pin-switch-thumb{position:absolute;top:0.811cqw;
+ bottom:0.811cqw;left:0.811cqw;width:calc(50% - 0.811cqw);
+ border-radius:999px;background:var(--blue);
+ box-shadow:0 3px 9px rgba(0,104,181,.3);
+ transition:transform .25s ease}
+#nhAppRoot .pin-switch.change .pin-switch-thumb{
+ transform:translateX(100%)}
+#nhAppRoot .pin-switch button{position:relative;z-index:1;
+ border:0;background:transparent;cursor:pointer;
+ font:inherit;font-size:3.649cqw;font-weight:800;
+ color:var(--blue);border-radius:999px;padding:1.622cqw 1.081cqw;
+ white-space:nowrap;min-width:0;transition:color .25s ease}
+#nhAppRoot .pin-switch button.on{color:#fff}
+#nhAppRoot .pin-rows{display:grid;gap:2.432cqw;
+ justify-items:center}
+#nhAppRoot .pin-row{display:grid;gap:0.811cqw;
+ justify-items:center;opacity:.45;transition:opacity .2s ease}
+#nhAppRoot .pin-row.on{opacity:1}
+#nhAppRoot .pin-row-lb{font-size:3.243cqw;font-weight:700;
+ color:#52748f;line-height:1.3;white-space:nowrap}
+#nhAppRoot .pin-row .pin-dots{margin:0}
+@media(prefers-reduced-motion:reduce){
+ #nhAppRoot .pin-switch-thumb,#nhAppRoot .pin-row{transition:none}}
+</style>
+<style id="sua-dot-20261230-toi-2">
+/* Nội bộ trên điện thoại (ý người dùng 30/12/2026 tối):
+   hàng dưới của cụm nút Tổng quan/KPI/… chỉ có 3 nút
+   (Combo · Phụ kiện · Tài khoản) thì canh ngay giữa khung,
+   không dồn lệch trái. Hai ô chỉ tiêu KPI 100 / 50: nhãn
+   dài ngắn khác nhau làm ô nhập lọt hàng, nay nhãn neo sát
+   trên ô nhập và hai ô nhập thẳng hàng ngang nhau. */
+@media(max-width:760px){
+ .internal-title>span{display:flex!important;flex-wrap:wrap;
+  justify-content:center;gap:5px}
+ .internal-title a{flex:0 0 calc((100% - 15px)/4)}
+}
+#kpiBox .formgrid>.field{display:flex;flex-direction:column}
+#kpiBox .formgrid>.field>label{flex:1 1 auto;display:flex;
+ align-items:flex-end}
+#kpiBox .formgrid>.field>input,
+#kpiBox .formgrid>.field>select,
+#kpiBox .formgrid>.field>.kpi-range-row{margin-top:0}
+</style>
+<style id="sua-dot-20261230-toi-3">
+/* Nội bộ · Tổng quan (ý người dùng 30/12/2026 tối): bốn nút
+   trên (Xuất thuê bao · Xuất sao lưu · Nhập sao lưu ·
+   Xóa lịch sử) đưa vô giữa, canh giữa, bề ngang + chiều cao
+   bằng nhau, xếp đúng thứ tự: hai nút Xuất một hàng, Nhập
+   sao lưu rồi Xóa lịch sử (nút xóa để cuối) hàng dưới.
+   Hàng mục 1·Tổng quan → 2·Biểu đồ theo ngày → 3·Chỉ tiêu
+   KPI → 4·Thuê bao gần nhất → 5·Yêu cầu khách cũng canh
+   giữa thành lưới đều nhau, không còn rớt dòng so le lệch
+   trái; nút 5 ở hàng cuối nằm ngay giữa, cùng bề ngang các
+   nút trên. Máy tính: bốn nút một hàng, năm mục một hàng,
+   đều canh giữa. */
+#dashPanel .dash-head{flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;gap:10px}
+#dashPanel .dash-head>div:first-child{width:100%}
+#dashPanel .dash-head p{margin:0;text-align:center}
+#dashPanel .dash-actions{display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+ width:min(520px,100%);margin-inline:auto;justify-content:center}
+#dashPanel .dash-actions .btn.sm{width:100%!important;min-width:0;
+ min-height:40px;padding:8px 10px;display:inline-flex;
+ align-items:center;justify-content:center;text-align:center;
+ white-space:normal;font-size:13px;line-height:1.3}
+#dashPanel .dash-nav{display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+ width:min(520px,100%);margin:14px auto 4px;justify-content:center}
+#dashPanel .dash-nav a{display:inline-flex;align-items:center;
+ justify-content:center;text-align:center;min-width:0;height:100%;
+ min-height:40px;padding:8px 10px;white-space:normal;
+ font-size:13px;line-height:1.3}
+#dashPanel .dash-nav a:last-child{grid-column:1/-1;
+ justify-self:center;width:calc(50% - 4px)}
+@media(min-width:901px){
+ #dashPanel .dash-actions{grid-template-columns:repeat(4,minmax(0,1fr));
+  width:min(760px,100%)}
+ #dashPanel .dash-nav{grid-template-columns:repeat(5,minmax(0,1fr));
+  width:100%}
+ #dashPanel .dash-nav a:last-child{grid-column:auto;width:auto}
+}
+@media(max-width:380px){
+ #dashPanel .dash-actions .btn.sm,#dashPanel .dash-nav a{
+  font-size:12px;padding-inline:6px}
+}
+</style>
 </body>
 </html>
