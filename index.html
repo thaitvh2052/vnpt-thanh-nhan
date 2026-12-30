@@ -18878,5 +18878,40 @@ body main .dash-stat small,body main .ph-ih-card small{
  min-width:0;white-space:nowrap}
 #nhAppRoot .cartdrawer .sheet-f .fbtn.solid{flex:1.45 1 0!important}
 </style>
+<style id="khoa-bia-chan-trang-dong-bo-noi-dung-20261230">
+/* Khóa bìa trên + chân trang đồng bộ khung nội dung
+   (ý người dùng 30/12/2026 tối, hết sức quan trọng):
+   trước đây nền bìa, ảnh kỹ thuật trên bìa và nền xanh chân
+   trang bung hết bề ngang màn hình, trong khi nội dung ở
+   giữa chỉ nằm trong khung 1180px (thẻ/thanh tìm/khối hỗ
+   trợ thẳng hai mép trong khung) nên trên máy tính rộng
+   hai đầu trang lệch hẳn ra ngoài nội dung. Nay cả khối
+   bìa lẫn chân trang bị khóa đúng bề ngang nội dung
+   (1180px trừ đệm hai bên của khung), canh giữa, hai mép
+   thẳng hàng với mép thẻ nội dung ở mọi cỡ máy; ảnh bìa
+   bám mép phải của khung bìa, bề ngang tính theo khung
+   chứ không theo màn hình, không còn tràn ra ngoài; khung
+   gợi ý trên bìa cũng tính theo khung nên vẫn thẳng ô
+   thứ hai hàng thẻ như cũ. Điện thoại bìa/chân trang cũng
+   chừa lề đúng bằng lề nội dung, ảnh trọn bề ngang khung. */
+.hero,footer.foot-simple{
+ --frame-pad:var(--pad,18px);
+ width:min(1144px,calc(100% - 2*var(--frame-pad)));
+ margin-left:auto;margin-right:auto;
+ border-radius:clamp(16px,2vw,24px)}
+.hero{margin-top:var(--frame-pad)}
+footer.foot-simple{margin-bottom:var(--frame-pad)}
+.hero-r{margin-left:0;margin-right:0}
+@media(min-width:761px){
+ .hero-r .hero-photo{right:0;width:min(940px,82%)}
+ .hero-note{left:calc(18.8% + 2px)}
+}
+@media(max-width:760px){
+ .hero,footer.foot-simple{--frame-pad:clamp(9px,3vw,14px)}
+ .hero-in{padding-left:0;padding-right:0}
+ .hero-l{padding-left:14px;padding-right:14px}
+ .hero-r{margin:10px 0 0}
+}
+</style>
 </body>
 </html>
