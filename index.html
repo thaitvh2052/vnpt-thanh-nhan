@@ -18851,5 +18851,32 @@ body main .dash-stat small,body main .ph-ih-card small{
 }
 #nhAppRoot .cartdrawer .sheet-f .fbtn{white-space:nowrap}
 </style>
+<style id="gio-web-hai-nut-mot-hang-20261230">
+/* Hai nút chân giỏ luôn một hàng (ý người dùng 30/12/2026 tối):
+   trên điện thoại nút Sao chép đơn bị nhảy xuống hàng dưới.
+   Nay bỏ hẳn xếp chồng: giỏ web khóa lưới 2 cột ở mọi bề
+   ngang khung (kể cả khi khung bị kéo hẹp), chữ/icon/đệm tự
+   co theo khung để hai nút trọn chữ, ngang hàng, cao bằng
+   nhau; giỏ app cũng khóa không xuống hàng. */
+.drawer#cartDrawer .sheet-f{display:grid!important;
+ grid-template-columns:minmax(0,1.28fr) minmax(0,.92fr)!important;
+ gap:8px;align-items:stretch}
+.drawer#cartDrawer .sheet-f .total,
+.drawer#cartDrawer .sheet-f .small-note{grid-column:1/-1}
+.drawer#cartDrawer .sheet-f .btn{width:100%!important;
+ min-width:0;max-width:100%;height:100%;min-height:44px;
+ margin:0!important;gap:4px;padding:8px 5px!important;
+ font-size:clamp(10px,3.55cqw,14px);letter-spacing:-.02em;
+ white-space:nowrap!important;overflow:hidden}
+.drawer#cartDrawer .sheet-f .btn .btn-ico{width:14px;height:14px;
+ flex:none}
+.drawer#cartDrawer .sheet-f .btn span{min-width:0;
+ white-space:nowrap!important;overflow:visible;
+ overflow-wrap:normal}
+#nhAppRoot .cartdrawer .sheet-f .fbtns{flex-wrap:nowrap!important}
+#nhAppRoot .cartdrawer .sheet-f .fbtn{flex:1 1 0!important;
+ min-width:0;white-space:nowrap}
+#nhAppRoot .cartdrawer .sheet-f .fbtn.solid{flex:1.45 1 0!important}
+</style>
 </body>
 </html>
