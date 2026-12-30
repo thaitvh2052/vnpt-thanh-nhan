@@ -18693,5 +18693,74 @@ document.addEventListener("click",function(e){
  },true);
 })();
 </script>
+<style id="the-canh-deu-ngang-hang-20261230">
+/* Thẻ canh đều, nút ngang hàng (ý người dùng 30/12/2026 tối):
+   trong trang web, mọi lưới thẻ đều canh đều hết — thẻ cùng một
+   hàng cao bằng nhau, giá / dòng trạng thái / nút chọn dồn xuống
+   đáy thẻ nên ngang hàng với nhau, dù tên gói dài ngắn khác nhau.
+   Áp cho mọi chỗ: gói cước, Internet & camera, combo, danh mục,
+   dịch vụ, bước hỗ trợ, thẻ hero, menu mục, nút lọc, chọn gói
+   gợi ý và các thẻ nội bộ. */
+/* Lưới: thẻ cùng hàng giãn cao bằng nhau */
+body main .simgrid,body main .wifigrid,body main .citems,
+body main .catgrid,body main .steps,body main .web-support-steps,
+body main .chips,body main .tabs-in,body main .strip,
+body main .dash-stats,body main .ph-ih-grid,body main .xnt-sum,
+body main .dash-grid,body main .own-grid{
+ align-items:stretch}
+body main .simgrid>.sim,body main .wifigrid>.wifi,
+body main .citems>.citem,body main .catgrid>.cat,
+body main .steps>.step,body main .web-support-steps>li,
+body main .chips>.chip,
+body main .dash-stats>.dash-stat,body main .ph-ih-grid>.ph-ih-card,
+body main .xnt-sum>*{height:100%;min-height:0}
+/* Thẻ gói cước: giá + trạng thái + nút chọn sát đáy, ngang hàng */
+body main .sim{display:flex;flex-direction:column}
+body main .sim .body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+body main .sim .more{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+body main .sim .more .price{margin-top:auto;padding-top:10px}
+/* Thẻ Internet & camera: giá + trạng thái + nút sát đáy */
+body main .wifi{display:flex;flex-direction:column}
+body main .wifi .in{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+body main .wifi .more{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+body main .wifi .more .p{margin-top:auto;padding-top:10px}
+/* Thẻ combo: giá + số lượng + nút chọn sát đáy */
+body main .citem{display:flex;flex-direction:column}
+body main .citem .in{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+body main .citem .more{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+body main .citem .more .p{margin-top:auto;padding-top:8px}
+/* Nút trong thẻ cùng một chiều cao, chữ canh giữa */
+body main .sim .buy,body main .wifi .row button,
+body main .citem .pick{min-height:44px;display:flex;
+ align-items:center;justify-content:center}
+body main .wifi .row{align-items:stretch}
+body main .wifi .row>*{height:100%}
+/* Thẻ danh mục / dịch vụ: dòng "Xem →" sát đáy, ngang hàng */
+body main .catgrid>.cat:not(.dark){display:flex;flex-direction:column}
+body main .catgrid>.cat:not(.dark) .go{margin-top:auto;padding-top:6px}
+body main #svcGrid .svc-img{flex:0 0 auto}
+/* Thẻ bước / hỗ trợ / hero: cao bằng nhau trong hàng */
+body main .step,body main .web-support-steps>li{
+ display:flex;flex-direction:column}
+body main .chip{align-items:center}
+/* Menu mục + nút lọc + nút chọn gợi ý: cùng hàng cao bằng nhau */
+body main .tabs-in{align-items:stretch}
+body main .filters{align-items:stretch}
+body main .filters .fchip{display:flex;align-items:center;justify-content:center}
+body main .opts{align-items:stretch}
+body main .opts .opt{display:flex;align-items:center;justify-content:center;gap:8px}
+/* Thẻ nội bộ: số liệu + dòng nhỏ sát đáy, ngang hàng */
+body main .dash-stat,body main .ph-ih-card{
+ display:flex;flex-direction:column}
+body main .dash-stat small,body main .ph-ih-card small{
+ margin-top:auto;padding-top:4px}
+/* Bản web trong app cũng canh đều như trang web */
+#nhAppRoot .web-packs,#nhAppRoot .web-packs2,
+#nhAppRoot .web-svcs,#nhAppRoot .web-support{align-items:stretch}
+#nhAppRoot .web-svc,#nhAppRoot .web-pack,#nhAppRoot .web-sup{
+ display:flex;flex-direction:column;height:100%}
+#nhAppRoot .web-svc .more,#nhAppRoot .web-pack .more,
+#nhAppRoot .web-sup .cta{margin-top:auto;padding-top:6px}
+</style>
 </body>
 </html>
