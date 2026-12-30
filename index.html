@@ -10637,7 +10637,7 @@ body.nh-app-open .nh-screen .drawer .sheet{max-height:min(560px,68dvh)}
         <section class="screen" data-screen="noibo">
           <div class="head">
             <div class="backrow">
-            <div><h2>Quản lý nội bộ</h2><small>Thông tin khách hàng gửi</small></div>
+            <div><h2>Quản lý nội bộ</h2></div>
             <button class="back" type="button" id="inboxLockBtn" aria-label="Khóa mục Tôi" hidden><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="15.7" r="1.3" fill="currentColor" stroke="none"/></svg></button></div>
           </div>
           <!-- khóa mã của chủ trang: khách ngoài bấm vào mục Tôi
@@ -18190,10 +18190,20 @@ document.addEventListener("click",function(e){
 #webCartDrag .lb{font-size:9.5px;font-weight:800;line-height:1;
  letter-spacing:.04em;pointer-events:none;
  text-shadow:0 1px 3px rgba(255,255,255,.95)}
-#webCartDrag .cart-badge{position:absolute;top:-7px;right:-5px;
- background:#e60a28;color:#fff;font-style:normal;font-size:11.5px;
- font-weight:800;min-width:21px;height:21px;border-radius:7px;
- display:grid;place-items:center;padding:0 5px;border:2px solid #fff;
+/* Huy hiệu số của giỏ nổi phải thắng quy tắc "số mảnh không
+   nền" ở trên (.cart-badge{position:static!important;...}):
+   không có !important ở đây thì con số tụt xuống dưới chữ
+   "Giỏ", mất nền và bị khuất. Neo góc trên-phải, chừa mép
+   để kéo sát cạnh màn hình số vẫn hiện trọn. */
+#webCartDrag{overflow:visible}
+#webCartDrag .cart-badge{position:absolute!important;top:-8px;right:-4px;
+ z-index:3;transform:none;margin:0!important;
+ background:#e60a28!important;color:#fff!important;
+ font-style:normal;font-size:11.5px!important;line-height:1!important;
+ font-weight:800!important;min-width:21px!important;width:auto;
+ height:21px!important;border-radius:7px;
+ display:grid!important;place-items:center;padding:0 5px!important;
+ border:2px solid #fff!important;box-shadow:0 2px 6px rgba(0,47,110,.28)!important;
  pointer-events:none}
 #webCartDrag .cart-badge.bump{animation:webCartBump .45s ease}
 @keyframes webCartBump{0%{transform:scale(1)}35%{transform:scale(1.45)}
@@ -18244,10 +18254,12 @@ document.addEventListener("click",function(e){
    document.body.classList.contains("view-internal");
  }
  function clampFree(){
+  /* chừa chỗ cho huy hiệu số nhô ra góc trên-phải giỏ:
+     kéo sát mép màn hình con số vẫn hiện trọn, không khuất */
   freeX=Math.min(Math.max(4,freeX),
-   Math.max(4,window.innerWidth-60));
-  freeY=Math.min(Math.max(4,freeY),
-   Math.max(4,window.innerHeight-60));
+   Math.max(4,window.innerWidth-64));
+  freeY=Math.min(Math.max(10,freeY),
+   Math.max(10,window.innerHeight-60));
   btn.style.left=Math.round(freeX)+"px";
   btn.style.top=Math.round(freeY)+"px";
  }
